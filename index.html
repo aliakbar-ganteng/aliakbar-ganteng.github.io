@@ -3,29 +3,39 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KATAKATA.AI v4.1 FIX</title>
+<title>KATAKATA.AI v4.2</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
-body{background:#080810;color:#fff;min-height:100vh}
+/* BALIKIN KE WARNA UTAMA v3 - UNGU PINK, BUKAN HITAM */
+body{background:#0f0f1a;color:#fff;min-height:100vh;overflow-x:hidden}
+body.light{background:#f5f5ff;color:#111}
+.orb{position:fixed;border-radius:50%;filter:blur(80px);z-index:-1;opacity:.65}
+.o1{width:400px;height:400px;background:#7c3aed;top:-100px;left:-100px}
+.o2{width:350px;height:350px;background:#ec4899;bottom:-80px;right:-80px}
 header{max-width:1000px;margin:auto;padding:20px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .logo{font-size:22px;font-weight:900;flex-shrink:0}.logo i{font-style:normal;color:#f472b6}
 .top{display:flex;gap:8px;flex-shrink:0}
-.pill{padding:10px 14px;border-radius:999px;border:1px solid #ffffff33;background:#ffffff15;color:#fff;cursor:pointer;font-weight:700;font-size:13px;white-space:nowrap}
+.pill{padding:10px 14px;border-radius:999px;border:1px solid #ffffff33;background:#ffffff15;color:inherit;cursor:pointer;font-weight:700;font-size:13px;white-space:nowrap}
 .wrap{max-width:1000px;margin:auto;padding:0 16px 40px;display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
 @media(max-width:800px){.wrap{grid-template-columns:1fr}}
-.card{background:#ffffff0d;border:1px solid #ffffff1f;border-radius:24px;padding:20px}
+.card{background:#ffffff0d;border:1px solid #ffffff1f;border-radius:24px;padding:20px;backdrop-filter:blur(10px)}
+body.light .card{background:#fff}
 h1{font-size:34px;line-height:1.1}h1 span{color:#f472b6}
 .sub{opacity:.7;margin:10px 0 16px;font-size:14px}
 .moods{display:flex;flex-wrap:wrap;gap:8px}
-.moods button{padding:10px 14px;border-radius:999px;border:1px solid #ffffff33;background:#ffffff10;color:#fff;cursor:pointer;font-weight:700;font-size:13px}
+.moods button{padding:10px 14px;border-radius:999px;border:1px solid #ffffff33;background:#ffffff10;color:inherit;cursor:pointer;font-weight:700;font-size:13px}
 .moods button.on{background:#fff;color:#000}
-.quote-box{min-height:170px;background:#00000040;border-radius:18px;padding:20px;display:flex;flex-direction:column;justify-content:center;margin-top:16px}
-#quote{font-family:'Arial Black',Impact,sans-serif;font-size:24px;font-weight:900;line-height:1.35;text-transform:uppercase;background:linear-gradient(90deg,#FACC15,#F472B6,#22D3EE);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(2px 2px 0 #000)}
-#meta{opacity:.6;font-size:12px;margin-top:10px;color:#fff}
+.quote-box{min-height:170px;background:#00000030;border:1px solid #ffffff14;border-radius:18px;padding:20px;display:flex;flex-direction:column;justify-content:center;margin-top:16px}
+/* KATA-KATA - PUTIH BERSIH + EMAS, BUKAN WARNA-WARNI LAGI */
+#quote{
+  font-size:25px;font-weight:800;line-height:1.45;color:#fff;
+  text-shadow:0 2px 18px rgba(0,0,0,.5);
+}
+#meta{opacity:.6;font-size:12px;margin-top:10px}
 .row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
 .btn{padding:13px 16px;border-radius:999px;border:none;cursor:pointer;font-weight:800;font-size:14px}
 .primary{background:linear-gradient(90deg,#7c3aed,#ec4899);color:#fff;flex:1;min-width:140px}
-.ghost{background:#ffffff15;color:#fff;border:1px solid #ffffff22}
+.ghost{background:#ffffff15;color:inherit;border:1px solid #ffffff22}
 .stats{display:flex;gap:10px;margin-top:14px}
 .stat{flex:1;text-align:center;background:#ffffff0a;border:1px solid #ffffff12;border-radius:14px;padding:10px}
 .stat b{font-size:16px;display:block}.stat span{font-size:11px;opacity:.6}
@@ -36,16 +46,17 @@ h1{font-size:34px;line-height:1.1}h1 span{color:#f472b6}
 .me{align-self:flex-end;background:#7c3aed;color:#fff}
 .ai{align-self:flex-start;background:#ffffff15}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-.chips button{font-size:12px;padding:8px 11px;border-radius:999px;border:1px solid #ffffff33;background:transparent;color:#fff;cursor:pointer}
+.chips button{font-size:12px;padding:8px 11px;border-radius:999px;border:1px solid #ffffff33;background:transparent;color:inherit;cursor:pointer}
 .input-row{display:flex;gap:8px}
-.input-row input{flex:1;padding:13px 14px;border-radius:999px;border:1px solid #ffffff33;background:#ffffff0a;color:#fff;outline:none;min-width:0}
+.input-row input{flex:1;padding:13px 14px;border-radius:999px;border:1px solid #ffffff33;background:#ffffff0a;color:inherit;outline:none;min-width:0}
 .send{width:48px;height:48px;flex-shrink:0;border-radius:50%;border:none;background:#ec4899;color:#fff;font-size:18px;cursor:pointer}
 .small{font-size:11px;opacity:.5;margin-top:10px;text-align:center}
 </style>
 </head>
 <body>
+<div class="orb o1"></div><div class="orb o2"></div>
 <header>
-<div class="logo">KATAKATA.<i>AI</i> v4.1</div>
+<div class="logo">KATAKATA.<i>AI</i> v4.2</div>
 <div class="top">
 <button class="pill" onclick="surprise()">🎲 Surprise</button>
 <button class="pill" onclick="document.body.classList.toggle('light')">🌙 / ☀️</button>
@@ -56,7 +67,6 @@ h1{font-size:34px;line-height:1.1}h1 span{color:#f472b6}
 <div class="card">
 <h1>Kata-kata yang<br><span>ngena banget.</span></h1>
 <p class="sub">Pilih mood lu, AI bikinin kata-kata + di kanan lu bisa curhat langsung ke AI.</p>
-<!-- TOMBOL MOOD SEKARANG HTML ASLI, BUKAN DARI JS -->
 <div class="moods" id="moods">
 <button class="on" onclick="setMood('semangat',this)">🔥 Semangat</button>
 <button onclick="setMood('galau',this)">💔 Galau</button>
@@ -67,7 +77,7 @@ h1{font-size:34px;line-height:1.1}h1 span{color:#f472b6}
 <button onclick="setMood('capek',this)">😩 Capek</button>
 <button onclick="setMood('bersyukur',this)">🙏 Syukur</button>
 </div>
-<div class="quote-box"><div id="quote">KLIK GENERATE DI BAWAH!</div><div id="meta">— KATAKATA.AI v4.1 • Siap bikin lu semangat</div></div>
+<div class="quote-box"><div id="quote">KLIK GENERATE DI BAWAH!</div><div id="meta">— KATAKATA.AI v4.2 • Siap bikin lu semangat</div></div>
 <div class="row">
 <button class="btn primary" onclick="generate()">✨ Generate AI</button>
 <button class="btn ghost" onclick="fav()">❤️ <span id="favCount">0</span></button>
@@ -99,7 +109,7 @@ h1{font-size:34px;line-height:1.1}h1 span{color:#f472b6}
 <input id="inp" placeholder="Curhat apa aja ke AI..." onkeydown="if(event.key==='Enter') sendChat()">
 <button class="send" onclick="sendChat()">➤</button>
 </div>
-<div class="small">KATAKATA.AI v4.1 FIX • Udah dibenerin tombolnya</div>
+<div class="small">KATAKATA.AI v4.2 • Background balik ungu • Teks putih elegan</div>
 </div>
 </div>
 
@@ -119,66 +129,76 @@ function setMood(m, el){
   mood=m;
   var btns=document.querySelectorAll('.moods button');
   for(var i=0;i<btns.length;i++){ btns[i].classList.remove('on'); }
-  el.classList.add('on');
-  generate();
+  el.classList.add('on'); generate();
 }
 function generate(){
-  var list=data[mood];
-  var q=list[Math.floor(Math.random()*list.length)];
-  var el=document.getElementById('quote');
-  el.textContent='AI LAGI NGETIK...';
+  var list=data[mood]; var q=list[Math.floor(Math.random()*list.length)];
+  var el=document.getElementById('quote'); el.textContent='AI LAGI NGETIK...';
   count++; document.getElementById('genCount').textContent=count;
   if(count>10){ document.getElementById('level').textContent='Lv.3 Sultan Kata'; }
   else if(count>5){ document.getElementById('level').textContent='Lv.2 Pejuang'; }
-  setTimeout(function(){
-    el.textContent='"'+q+'"';
-    document.getElementById('meta').textContent='— KATAKATA.AI v4.1 • Mood: '+mood.toUpperCase();
-  },400);
+  setTimeout(function(){ el.textContent='"'+q+'"'; document.getElementById('meta').textContent='— KATAKATA.AI v4.2 • Mood: '+mood.toUpperCase(); },400);
 }
-function surprise(){
-  var keys=Object.keys(data); mood=keys[Math.floor(Math.random()*keys.length)];
-  var btns=document.querySelectorAll('.moods button');
-  for(var i=0;i<btns.length;i++){ btns[i].classList.remove('on'); }
-  generate();
-}
+function surprise(){ var keys=Object.keys(data); mood=keys[Math.floor(Math.random()*keys.length)]; generate(); }
 function fav(){ favs.push(document.getElementById('quote').innerText); document.getElementById('favCount').textContent=favs.length; alert('Masuk favorit! Total: '+favs.length); }
 function copyQ(){ navigator.clipboard.writeText(document.getElementById('quote').innerText); alert('Ke-copy!'); }
 function downloadImg(){
   var text=document.getElementById('quote').innerText.replace(/"/g,'');
   var canvas=document.createElement('canvas'); canvas.width=1080; canvas.height=1350;
   var ctx=canvas.getContext('2d');
+  // BACKGROUND BALIK KE UTAMA - UNGU PINK LEMBUT, BUKAN HITAM
   var grad=ctx.createLinearGradient(0,0,1080,1350);
-  grad.addColorStop(0,'#14082E'); grad.addColorStop(0.5,'#3B0A6E'); grad.addColorStop(1,'#9D174D');
+  grad.addColorStop(0,'#1a1033'); grad.addColorStop(0.5,'#4c1d95'); grad.addColorStop(1,'#be185d');
   ctx.fillStyle=grad; ctx.fillRect(0,0,1080,1350);
-  ctx.textAlign='center'; ctx.font='900 40px Arial Black, sans-serif';
-  var hg=ctx.createLinearGradient(340,0,740,0); hg.addColorStop(0,'#FACC15'); hg.addColorStop(0.5,'#F472B6'); hg.addColorStop(1,'#22D3EE');
-  ctx.fillStyle=hg; ctx.fillText('KATAKATA.AI',540,125);
-  ctx.fillStyle='rgba(255,255,255,0.8)'; ctx.font='700 24px Segoe UI, sans-serif';
-  ctx.fillText('MOOD: '+mood.toUpperCase()+' • v4.1',540,170);
-  var colors=['#FACC15','#F472B6','#22D3EE','#A3E635','#FB923C','#E879F9'];
-  ctx.font='900 54px Arial Black, sans-serif';
+  // Orb lembut
+  ctx.fillStyle='rgba(255,255,255,0.07)'; ctx.beginPath(); ctx.arc(900,200,220,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle='rgba(255,255,255,0.05)'; ctx.beginPath(); ctx.arc(150,1150,280,0,Math.PI*2); ctx.fill();
+
+  ctx.textAlign='center'; ctx.font='800 34px Segoe UI, sans-serif'; ctx.fillStyle='white';
+  ctx.fillText('KATAKATA.AI',540,120);
+  ctx.fillStyle='rgba(255,255,255,0.7)'; ctx.font='600 24px Segoe UI, sans-serif';
+  ctx.fillText('MOOD: '+mood.toUpperCase()+' • v4.2',540,165);
+  ctx.strokeStyle='rgba(255,255,255,0.3)'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(440,200); ctx.lineTo(640,200); ctx.stroke();
+
+  // TEKS - PUTIH ELEGAN, HANYA KATA KUNCI WARNA EMAS
+  ctx.font='800 52px Segoe UI, sans-serif';
   var words=text.split(' '); var lines=[]; var line='';
   for(var i=0;i<words.length;i++){
     var test=line+words[i]+' ';
-    if(ctx.measureText(test).width>860 && line!==''){ lines.push(line.trim()); line=words[i]+' '; } else { line=test; }
+    if(ctx.measureText(test).width>880 && line!==''){ lines.push(line.trim()); line=words[i]+' '; } else { line=test; }
   }
   lines.push(line.trim());
-  var startY=650-(lines.length-1)*42; var ci=0;
+  var startY=680-(lines.length-1)*36;
+  var keywords=['nyerah','capek','sukses','berhenti','kuat','semangat','gagal','cinta','tenang','berjuang','gede','telat'];
   for(var li=0; li<lines.length; li++){
-    var y=startY+li*88; var lw=lines[li].split(' ');
+    var y=startY+li*72; var lw=lines[li].split(' ');
     var totalW=ctx.measureText(lines[li]).width; var x=540-totalW/2;
     for(var wi=0; wi<lw.length; wi++){
       var w=lw[wi]; var wW=ctx.measureText(w+' ').width; var cx=x+ctx.measureText(w).width/2;
-      var col=colors[ci%colors.length]; ci++;
-      ctx.lineWidth=10; ctx.strokeStyle='#000'; ctx.lineJoin='round'; ctx.strokeText(w,cx,y);
-      ctx.fillStyle=col; ctx.fillText(w,cx,y);
+      var clean=w.toLowerCase().replace(/[^a-z]/g,'');
+      if(keywords.indexOf(clean)>=0){
+        // Kata kunci EMAS, bukan warna-warni
+        ctx.fillStyle='#FACC15';
+        ctx.shadowColor='rgba(0,0,0,0.5)'; ctx.shadowBlur=10;
+        ctx.fillText(w,cx,y); ctx.shadowBlur=0;
+      } else {
+        // Sisanya PUTIH BERSIH
+        ctx.fillStyle='#FFFFFF';
+        ctx.shadowColor='rgba(0,0,0,0.4)'; ctx.shadowBlur=8;
+        ctx.fillText(w,cx,y); ctx.shadowBlur=0;
+      }
       x+=wW;
     }
   }
-  ctx.font='800 28px Segoe UI, sans-serif'; ctx.fillStyle='white';
-  ctx.fillText('— KATAKATA.AI v4.1 —',540,1180);
-  var a=document.createElement('a'); a.download='katakata-ai-v4.1-'+mood+'.png'; a.href=canvas.toDataURL('image/png'); a.click();
-  alert('Udah ke-download versi GRAFITI v4.1!');
+  // Tanda kutip halus
+  ctx.font='900 140px Georgia, serif'; ctx.fillStyle='rgba(255,255,255,0.12)'; ctx.fillText('“',540,380);
+
+  ctx.font='600 26px Segoe UI, sans-serif'; ctx.fillStyle='rgba(255,255,255,0.9)';
+  ctx.fillText('— KATAKATA.AI v4.2 —',540,1180);
+  ctx.font='500 22px Segoe UI, sans-serif'; ctx.fillStyle='rgba(255,255,255,0.6)';
+  ctx.fillText('Bikin kata-kata lu sendiri di website ini',540,1225);
+  var a=document.createElement('a'); a.download='katakata-ai-v4.2-'+mood+'.png'; a.href=canvas.toDataURL('image/png'); a.click();
+  alert('Udah ke-download! Background balik ungu, teks putih + emas.');
 }
 var chat=document.getElementById('chat');
 function addMsg(text, who){
