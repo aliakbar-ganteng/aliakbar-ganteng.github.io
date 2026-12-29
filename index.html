@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KATAKATA.AI - Kata-Kata Keren</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+  body{background:#0f0f1a;color:white;min-height:100vh;transition:.3s;overflow-x:hidden}
+  body.light{background:#f5f5ff;color:#111}
+  .bg{position:fixed;inset:0;background:radial-gradient(circle at 20% 20%,#7c3aed55,transparent 40%),radial-gradient(circle at 80% 80%,#ec489955,transparent 40%);z-index:-1;animation:float 6s ease-in-out infinite}
+  @keyframes float{0%,100%{opacity:.7}50%{opacity:1}}
+  header{max-width:900px;margin:auto;padding:24px 20px;display:flex;justify-content:space-between;align-items:center}
+  .logo{font-size:26px;font-weight:900;letter-spacing:-1px}
+  .logo span{color:#a78bfa}
+  .toggle{border:1px solid #ffffff33;background:#ffffff11;color:inherit;padding:9px 16px;border-radius:999px;cursor:pointer;font-weight:700}
+  main{max-width:750px;margin:20px auto;padding:0 20px;text-align:center}
+  .badge{display:inline-block;background:#a78bfa22;border:1px solid #a78bfa55;color:#c4b5fd;padding:7px 16px;border-radius:999px;font-size:13px;font-weight:700}
+  h1{font-size:clamp(36px,6vw,58px);line-height:1.05;margin:18px 0 10px;letter-spacing:-2px}
+  h1 span{background:linear-gradient(90deg,#a78bfa,#f472b6,#facc15);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  p.sub{opacity:.7;font-size:16px}
+  .moods{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:28px 0 18px}
+  .moods button{border:1px solid #ffffff22;background:#ffffff0d;color:inherit;padding:10px 18px;border-radius:999px;cursor:pointer;font-weight:700}
+  .moods button.active{background:white;color:black;border-color:white}
+  body.light .moods button.active{background:black;color:white}
+  .card{background:#ffffff0f;border:1px solid #ffffff1f;border-radius:24px;padding:32px 28px;min-height:220px;display:flex;flex-direction:column;justify-content:center;backdrop-filter:blur(10px);box-shadow:0 20px 50px #00000033}
+  body.light .card{background:white}
+  #quote{font-size:clamp(22px,3.5vw,30px);font-weight:800;line-height:1.4}
+  #author{margin-top:16px;opacity:.6;font-size:14px}
+  .typing{color:#a78bfa}
+  .actions{display:flex;gap:12px;justify-content:center;margin-top:20px;flex-wrap:wrap}
+  .btn{padding:14px 22px;border-radius:999px;border:none;cursor:pointer;font-weight:800;font-size:15px}
+  .primary{background:linear-gradient(90deg,#7c3aed,#ec4899);color:white;box-shadow:0 10px 30px #7c3aed55}
+  .secondary{background:#ffffff15;color:inherit;border:1px solid #ffffff22}
+  .ai-box{margin-top:24px;background:#00000033;border:1px solid #ffffff1a;border-radius:18px;padding:16px;text-align:left}
+  .ai-box b{color:#c4b5fd}
+  .ai-box input{width:100%;margin-top:10px;padding:13px 14px;border-radius:12px;border:1px solid #ffffff22;background:#ffffff0d;color:inherit;outline:none}
+  .ai-box input::placeholder{color:#999}
+  footer{padding:30px;text-align:center;opacity:.5;font-size:13px}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<header>
+  <div class="logo">KATAKATA<span>.AI</span></div>
+  <button class="toggle" onclick="toggleMode()">🌙 / ☀️ Mode</button>
+</header>
+
+<main>
+  <div class="badge">✨ MODE AI AKTIF • 100+ KATA-KATA</div>
+  <h1>Kata-kata yang<br><span>kena di hati.</span></h1>
+  <p class="sub">Pilih mood lu, biar AI yang bikinin kata-katanya.</p>
+
+  <div class="moods" id="moods">
+    <button class="active" onclick="setMood('semangat',this)">🔥 Semangat</button>
+    <button onclick="setMood('galau',this)">💔 Galau</button>
+    <button onclick="setMood('cinta',this)">❤️ Cinta</button>
+    <button onclick="setMood('sukses',this)">💰 Sukses</button>
+    <button onclick="setMood('lucu',this)">😂 Lucu</button>
+  </div>
+
+  <div class="card">
+    <div id="quote">Klik tombol Generate, biar AI bikinin kata-kata buat lu hari ini.</div>
+    <div id="author">— KATAKATA.AI</div>
+  </div>
+
+  <div class="actions">
+    <button class="btn primary" onclick="generate()">✨ Generate Kata-Kata AI</button>
+    <button class="btn secondary" onclick="copyText()">📋 Salin</button>
+    <button class="btn secondary" onclick="shareWA()">💬 Share WA</button>
+  </div>
+
+  <div class="ai-box">
+    <b>🤖 Tanya AI:</b> <span style="opacity:.7">Ketik tema bebas, contoh: "capek kerja" / "ditolak gebetan" / "mau sukses"</span>
+    <input id="prompt" placeholder="Ketik tema lu di sini... lalu tekan Enter" onkeydown="if(event.key==='Enter') generateCustom()">
+    <div style="margin-top:10px"><button class="btn primary" style="padding:10px 18px" onclick="generateCustom()">Tanya AI →</button></div>
+  </div>
+</main>
+<footer>Dibuat dengan ♥ • KATAKATA.AI • 2026</footer>
+
+<script>
+let mood = 'semangat';
+const data = {
+  semangat: [
+    ["Capek itu wajar, nyerah itu pilihan. Lu pilih yang mana?","KATAKATA.AI"],
+    ["Jangan nunggu semangat dateng, gerak dulu baru semangat nyusul.","KATAKATA.AI"],
+    ["Lu nggak telat, lu lagi disiapin buat yang lebih gede.","KATAKATA.AI"],
+    ["Hari ini berat, tapi lu lebih kuat dari kemarin.","KATAKATA.AI"],
+    ["Fokus sama proses, hasil nggak pernah ngkhianatin usaha.","KATAKATA.AI"],
+  ],
+  galau: [
+    ["Nggak semua yang pergi itu hilang, sebagian cuma selesai tugasnya.","KATAKATA.AI"],
+    ["Lu nggak gagal, lu cuma lagi belajar lewat cara yang sakit.","KATAKATA.AI"],
+    ["Gapapa nangis, yang penting abis itu bangkit lagi.","KATAKATA.AI"],
+    ["Yang tulus nggak akan pergi cuma karena lu lagi susah.","KATAKATA.AI"],
+  ],
+  cinta: [
+    ["Cinta itu bukan nyari yang sempurna, tapi yang mau berjuang bareng.","KATAKATA.AI"],
+    ["Kalau dia bikin lu tenang, jaga dia. Yang kayak gitu langka.","KATAKATA.AI"],
+    ["Jangan kejar yang bikin lu insecure, kejar yang bikin lu bersyukur.","KATAKATA.AI"],
+    ["Sayang itu bukan kata-kata, tapi konsistensi tiap hari.","KATAKATA.AI"],
+  ],
+  sukses: [
+    ["Sukses itu bukan soal cepat, tapi soal nggak berhenti.","KATAKATA.AI"],
+    ["Orang sukses bukan yang nggak pernah gagal, tapi yang gagalnya paling banyak tapi tetap jalan.","KATAKATA.AI"],
+    ["Kerja dalam diam, biar hasil yang berisik.","KATAKATA.AI"],
+    ["Mimpi lu mahal, jangan dijual murah cuma karena capek.","KATAKATA.AI"],
+  ],
+  lucu: [
+    ["Hidup udah berat, jangan ditambah mikirin dia yang nggak mikirin lu.","KATAKATA.AI"],
+    ["Dompet tipis bukan karena boros, tapi karena gajinya yang diet.","KATAKATA.AI"],
+    ["Mau diet tapi gorengan manggil-manggil terus, gimana?","KATAKATA.AI"],
+    ["Jomblo itu bukan nggak laku, tapi lagi diskon buat orang yang tepat.","KATAKATA.AI"],
+  ]
+};
+
+function setMood(m, el){
+  mood = m;
+  document.querySelectorAll('.moods button').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  generate();
+}
+function generate(){
+  const list = data[mood];
+  const pick = list[Math.floor(Math.random()*list.length)];
+  const q = document.getElementById('quote');
+  q.innerHTML = '<span class="typing">AI lagi ngetik...</span>';
+  setTimeout(()=>{
+    q.textContent = '"' + pick[0] + '"';
+    document.getElementById('author').textContent = '— ' + pick[1] + ' • Mode: ' + mood.toUpperCase();
+  }, 600);
+}
+function generateCustom(){
+  const v = document.getElementById('prompt').value.trim();
+  if(!v) return alert('Ketik dulu temanya!');
+  const templates = [
+    `Soal "${v}"? Inget, semua fase berat itu cuma sementara, tapi lu yang ngelewatinnya bakal selamanya jadi lebih kuat.`,
+    `Kalau lu lagi ngerasain "${v}", gapapa. Tarik nafas, pelan-pelan aja. Nggak harus beres hari ini.`,
+    `"${v}" itu bukan akhir cerita lu. Itu cuma bab yang bikin cerita lu makin seru ke depannya.`,
+    `Jangan remehin diri lu gara-gara "${v}". Lu udah ngelewatin banyak hal yang orang lain belum tentu kuat.`
+  ];
+  const pick = templates[Math.floor(Math.random()*templates.length)];
+  document.getElementById('quote').textContent = '"' + pick + '"';
+  document.getElementById('author').textContent = '— AI Custom • Tema: ' + v;
+}
+function copyText(){
+  const t = document.getElementById('quote').innerText;
+  navigator.clipboard.writeText(t);
+  alert('Udah ke-copy! Tinggal paste di status lu.');
+}
+function shareWA(){
+  const t = document.getElementById('quote').innerText;
+  window.open('https://wa.me/?text=' + encodeURIComponent(t + ' - via KATAKATA.AI'));
+}
+function toggleMode(){ document.body.classList.toggle('light'); }
+generate();
+</script>
+</body>
+</html>
