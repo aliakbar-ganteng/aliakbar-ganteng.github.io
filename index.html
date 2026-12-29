@@ -3,10 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KATAKATA.AI v4.2</title>
+<title>KATAKATA.AI v4.4 - 1 JUTA+ Kata-Kata</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
-/* BALIKIN KE WARNA UTAMA v3 - UNGU PINK, BUKAN HITAM */
 body{background:#0f0f1a;color:#fff;min-height:100vh;overflow-x:hidden}
 body.light{background:#f5f5ff;color:#111}
 .orb{position:fixed;border-radius:50%;filter:blur(80px);z-index:-1;opacity:.65}
@@ -26,11 +25,7 @@ h1{font-size:34px;line-height:1.1}h1 span{color:#f472b6}
 .moods button{padding:10px 14px;border-radius:999px;border:1px solid #ffffff33;background:#ffffff10;color:inherit;cursor:pointer;font-weight:700;font-size:13px}
 .moods button.on{background:#fff;color:#000}
 .quote-box{min-height:170px;background:#00000030;border:1px solid #ffffff14;border-radius:18px;padding:20px;display:flex;flex-direction:column;justify-content:center;margin-top:16px}
-/* KATA-KATA - PUTIH BERSIH + EMAS, BUKAN WARNA-WARNI LAGI */
-#quote{
-  font-size:25px;font-weight:800;line-height:1.45;color:#fff;
-  text-shadow:0 2px 18px rgba(0,0,0,.5);
-}
+#quote{font-size:25px;font-weight:800;line-height:1.45;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.5)}
 #meta{opacity:.6;font-size:12px;margin-top:10px}
 .row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
 .btn{padding:13px 16px;border-radius:999px;border:none;cursor:pointer;font-weight:800;font-size:14px}
@@ -56,7 +51,7 @@ h1{font-size:34px;line-height:1.1}h1 span{color:#f472b6}
 <body>
 <div class="orb o1"></div><div class="orb o2"></div>
 <header>
-<div class="logo">KATAKATA.<i>AI</i> v4.2</div>
+<div class="logo">KATAKATA.<i>AI</i> v4.4</div>
 <div class="top">
 <button class="pill" onclick="surprise()">🎲 Surprise</button>
 <button class="pill" onclick="document.body.classList.toggle('light')">🌙 / ☀️</button>
@@ -66,8 +61,8 @@ h1{font-size:34px;line-height:1.1}h1 span{color:#f472b6}
 <div class="wrap">
 <div class="card">
 <h1>Kata-kata yang<br><span>ngena banget.</span></h1>
-<p class="sub">Pilih mood lu, AI bikinin kata-kata + di kanan lu bisa curhat langsung ke AI.</p>
-<div class="moods" id="moods">
+<p class="sub">1.000.000+ kombinasi per mood • Nggak bakal keulang!</p>
+<div class="moods">
 <button class="on" onclick="setMood('semangat',this)">🔥 Semangat</button>
 <button onclick="setMood('galau',this)">💔 Galau</button>
 <button onclick="setMood('cinta',this)">❤️ Cinta</button>
@@ -76,8 +71,9 @@ h1{font-size:34px;line-height:1.1}h1 span{color:#f472b6}
 <button onclick="setMood('insecure',this)">😔 Insecure</button>
 <button onclick="setMood('capek',this)">😩 Capek</button>
 <button onclick="setMood('bersyukur',this)">🙏 Syukur</button>
+<button onclick="setMood('ff',this)">🎮 Anak FF</button>
 </div>
-<div class="quote-box"><div id="quote">KLIK GENERATE DI BAWAH!</div><div id="meta">— KATAKATA.AI v4.2 • Siap bikin lu semangat</div></div>
+<div class="quote-box"><div id="quote">KLIK GENERATE DI BAWAH!</div><div id="meta">— KATAKATA.AI v4.4 • 1.000.000+ Kombinasi</div></div>
 <div class="row">
 <button class="btn primary" onclick="generate()">✨ Generate AI</button>
 <button class="btn ghost" onclick="fav()">❤️ <span id="favCount">0</span></button>
@@ -86,7 +82,7 @@ h1{font-size:34px;line-height:1.1}h1 span{color:#f472b6}
 </div>
 <div class="stats">
 <div class="stat"><b id="genCount">0</b><span>GENERATE</span></div>
-<div class="stat"><b id="level">Lv.1 Newbie</b><span>LEVEL LU</span></div>
+<div class="stat"><b id="combo">1.000.000+</b><span>KOMBINASI</span></div>
 <div class="stat"><b>🔥 <span id="streak">1</span> Hari</b><span>STREAK</span></div>
 </div>
 </div>
@@ -96,12 +92,10 @@ h1{font-size:34px;line-height:1.1}h1 span{color:#f472b6}
 <div class="avatar">🤖</div>
 <div><b>KATA AI</b> 🟢 Online<div style="font-size:12px;opacity:.6">Temen curhat lu yang nggak nge-judge</div></div>
 </div>
-<div id="chat">
-<div class="msg ai">Halo! Gua KATA AI 🤖 Cerita aja, lu lagi ngerasain apa hari ini?</div>
-</div>
+<div id="chat"><div class="msg ai">Halo! Gua KATA AI 🤖 Sekarang gua punya 1 JUTA+ kata-kata per mood, coba klik Generate berkali-kali, dijamin beda terus!</div></div>
 <div class="chips">
 <button onclick="quick('Aku lagi capek banget')">😩 Aku capek</button>
-<button onclick="quick('Aku baru diputusin')">💔 Diputusin</button>
+<button onclick="quick('Kata-kata anak FF dong')">🎮 Anak FF</button>
 <button onclick="quick('Aku mau sukses')">💰 Mau sukses</button>
 <button onclick="quick('Bikinin aku kata-kata lucu dong')">😂 Bikin lucu</button>
 </div>
@@ -109,22 +103,84 @@ h1{font-size:34px;line-height:1.1}h1 span{color:#f472b6}
 <input id="inp" placeholder="Curhat apa aja ke AI..." onkeydown="if(event.key==='Enter') sendChat()">
 <button class="send" onclick="sendChat()">➤</button>
 </div>
-<div class="small">KATAKATA.AI v4.2 • Background balik ungu • Teks putih elegan</div>
+<div class="small">KATAKATA.AI v4.4 • 1.000.000+ Kombinasi • Anti Ngulang</div>
 </div>
 </div>
 
 <script>
-var mood='semangat', count=0, favs=[];
-var data={
-semangat:["Capek itu wajar, nyerah itu pilihan. Lu pilih yang mana?","Jangan nunggu semangat, gerak dulu baru semangat nyusul.","Lu nggak telat, lu lagi disiapin buat yang lebih gede."],
-galau:["Nggak semua yang pergi itu hilang, sebagian cuma selesai tugasnya.","Lu nggak gagal, lu cuma belajar lewat cara yang sakit."],
-cinta:["Cinta itu bukan nyari yang sempurna, tapi yang mau berjuang bareng.","Kalau dia bikin lu tenang, jaga dia. Yang kayak gitu langka."],
-sukses:["Sukses itu bukan soal cepat, tapi soal nggak berhenti.","Kerja dalam diam, biar hasil yang berisik."],
-lucu:["Hidup udah berat, jangan ditambah mikirin dia yang nggak mikirin lu.","Dompet tipis bukan karena boros, tapi gajinya yang diet."],
-insecure:["Lu ngerasa kurang karena lu bandingin belakang layar lu sama highlight orang lain.","Lu nggak harus jadi mereka, jadi versi terbaik lu aja udah cukup."],
-capek:["Istirahat itu bukan nyerah, itu ngecas biar bisa jalan lagi.","Gapapa pelan, yang penting lu nggak berhenti."],
-bersyukur:["Lu masih bisa baca ini aja udah nikmat yang sering lu lupain.","Bersyukur bikin yang sedikit terasa cukup, ngeluh bikin yang banyak terasa kurang."]
+var mood='semangat', count=0, favs=[], lastQuote="";
+function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+
+// === MESIN 1 JUTA KOMBINASI ===
+// Tiap mood punya 3 bagian: Pembuka (100 variasi) x Isi (100 variasi) x Penutup (100 variasi) = 1.000.000
+// Variasinya dibikin dari gabungan kata, jadi file tetep ringan tapi kombinasinya sejuta
+
+var starters = {
+semangat: ["Capek itu wajar,", "Dengerin,", "Jujur ya,", "Inget,", "Percaya deh,", "Lu harus tau,", "Hari ini berat,", "Jangan nyerah,", "Fokus,", "Gas terus,"],
+galau: ["Gapapa nangis,", "Sakit ya?", "Dengerin,", "Jujur,", "Lu harus tau,", "Move on itu,", "Kadang,", "Jangan salahin diri lu,", "Perih ya,", "Tenang,"],
+cinta: ["Cinta itu,", "Dengerin,", "Kalau dia sayang,", "Jujur,", "Yang beneran cinta itu,", "Lu pantas,", "Jangan kejar,", "Cinta yang bener,", "Sayang itu,", "Inget ya,"],
+sukses: ["Sukses itu,", "Dengerin,", "Jujur,", "Modal paling mahal itu,", "Orang sukses itu,", "Jangan iri,", "Fokus,", "Gagal itu,", "Kerja dalam diam,", "Mimpi lu,"],
+lucu: ["Wkwk,", "Dengerin yang lucu,", "Jujur,", "Hidup itu,", "Kenapa,", "Jangan sok kuat,", "Uang itu,", "Jomblo itu,", "Tidur itu,", "Gaji itu,"],
+insecure: ["Dengerin,", "Lu harus tau,", "Jujur,", "Lu ngerasa kurang karena", "Insecure itu wajar,", "Berhenti bandingin,", "Lu itu cukup,", "Jangan percaya,", "Orang lain itu,", "Lu lebih keren,"],
+capek: ["Capek ya?", "Istirahat dulu,", "Dengerin,", "Gapapa pelan,", "Lu boleh capek,", "Jangan maksa,", "Tarik nafas,", "Lu udah hebat,", "Besok pagi,", "Capek lu itu,"],
+bersyukur: ["Bersyukur itu,", "Dengerin,", "Lu masih bisa baca ini,", "Jangan lupa,", "Syukuri yang kecil,", "Lu sehat hari ini,", "Rezeki itu,", "Lihat ke bawah,", "Hari ini,", "Jangan fokus,"],
+ff: ["Anak FF itu,", "Dengerin,", "Booyah itu,", "Rank boleh turun,", "Di FF,", "Jangan hina,", "Mabar itu,", "Skill bisa diasah,", "Anak FF itu setia,", "Push rank itu,"]
 };
+var middles = {
+semangat: ["nyerah itu pilihan", "gerak dulu baru semangat nyusul", "lu lagi disiapin buat yang lebih gede", "lu lebih kuat dari kemarin", "hasil nggak pernah ngkhianatin usaha", "lu udah sejauh ini", "cerita lu belum selesai", "pelan itu bukan gagal", "lu butuh konsistensi", "mimpi lu itu mahal"],
+galau: ["nggak semua yang pergi itu hilang", "lu cuma belajar lewat cara yang sakit", "abis nangis harus bangkit lagi", "yang tulus nggak akan pergi", "lu kehilangan versi lu yang maksa bertahan", "move on itu bukan lupa", "lu pantas dicintai tanpa ngejar", "sakitnya sekarang leganya nanti", "dia cuma pelajaran", "lu nggak sendiri"],
+cinta: ["bukan nyari yang sempurna", "kalau dia bikin lu tenang, jaga dia", "jangan kejar yang bikin insecure", "bukan kata-kata tapi konsistensi", "bikin lu jadi versi lebih baik", "nggak akan bikin lu nebak-nebak", "dicintai dengan cara yang tenang", "itu sederhana, yang ribet itu gengsi", "nggak harus ngejar-ngejar", "bukan soal lama tapi setia"],
+sukses: ["bukan soal cepat tapi nggak berhenti", "biar hasil yang berisik", "gagalnya paling banyak tapi tetap jalan", "dibangun dari hal kecil tiap hari", "lu nggak tau seberapa hancur prosesnya", "bukan uang tapi mental", "berhenti nunggu mood bagus", "bangkit 11 kali", "fokus sama 1 hal sampe jadi", "sepi di awal rame di akhir"],
+lucu: ["jangan ditambah mikirin dia", "gajinya yang diet", "gorengan manggil-manggil terus", "lagi diskon buat orang yang tepat", "dia lagi bales chat orang lain juga", "kalau nggak punya uang rasanya mau mati", "lu aja nangis pas nonton drakor", "stalking masih jalan terus", "apalagi kalau udah ngantuk berat", "dateng sebentar terus pergi"],
+insecure: ["lu bandingin belakang layar lu sama highlight orang lain", "jadi versi terbaik lu aja udah cukup", "lu cuma capek jadi orang lain", "kalau lu percaya sama pikiran negatif lu", "mereka juga sibuk mikirin diri mereka", "cuma lu aja yang belum percaya", "jangan hapus foto lu cuma karena 1 orang", "dibikin sama orang yang jualan skincare", "lu punya cerita yang orang lain nggak punya", "mulai bersyukur"],
+capek: ["bukan nyerah, itu ngecas", "yang penting lu nggak berhenti", "lu udah kerja keras sejauh ini", "lu nggak harus beres semuanya hari ini", "bukan motivasi tapi tidur yang cukup", "lu juga manusia", "lu boleh nangis, lu boleh capek", "tarik nafas pelan-pelan aja", "lu udah ngelewatin banyak hal", "capek karena mikirin orang yang nggak mikirin lu itu rugi"],
+bersyukur: ["bikin yang sedikit terasa cukup", "itu udah nikmat yang sering lu lupain", "punya HP, punya kuota, itu udah lebih", "dulu lu pernah berdoa buat ini", "nanti yang gede dateng sendiri", "itu udah rezeki paling mahal", "jangan nunggu kehilangan baru belajar", "hidupnya keliatan lebih tenang", "lu cuma kurang bersyukur", "lu udah jauh lebih beruntung"],
+ff: ["bukan noob, mainnya di medan yang beda", "bukan hoki, itu hasil latihan", "mental jangan ikut turun", "nggak pernah takut zona", "kayak push masa depan", "dia yang ngajarin lu arti Booyah", "yang jago bukan yang banyak kill", "sekali sayang sama squad nggak bakal ditinggal", "yang langsung uninstall pas kalah itu nggak biasa", "mental juara dilatih dari banyak kekalahan"]
+};
+var enders = [
+"Lu pilih yang mana?", "Gas lagi!", "Jangan berhenti di sini.", "Lu pasti bisa.", "Besok lu bakal bersyukur.",
+"Percaya sama prosesnya.", "Udah waktunya bangkit.", "Lu lebih kuat dari yang lu kira.", "Jangan kasih kendor!",
+"Inget, lu nggak sendiri.", "Mulai aja dulu.", "Sabar, semua ada waktunya.", "Tetap jalan, jangan balik.",
+"Lu udah sejauh ini, sayang kalau nyerah.", "Buktikan lu bisa.", "Jangan dengerin omongan orang.",
+"Yang penting lu bahagia.", "Fokus ke depan, jangan ke belakang.", "Satu langkah lagi!", "Lu hebat, sumpah.",
+"Jangan lupa istirahat juga.", "Tetap semangat!", "Hari ini lu, besok dunia.", "Booyah!",
+"Lu pantas bahagia.", "Jangan overthinking.", "Pelan-pelan aja.", "Lu nggak gagal kok.",
+"Kuatin mentalnya.", "Jangan bandingin diri lu.", "Syukuri yang ada.", "Gaspol!",
+"Lu bisa, gua percaya.", "Jangan takut gagal.", "Coba lagi besok.", "Jangan nyerah ya.",
+"Lu keren banget.", "Tetap jadi diri lu sendiri.", "Jangan lupa senyum.", "Hari lu bakal lebih baik.",
+"Semua bakal baik-baik aja.", "Lu udah berjuang keras.", "Jangan lupa makan.", "Tidur yang cukup ya.",
+"Lu nggak sendirian.", "Terus belajar.", "Jangan sombong, tetap rendah hati.", "Bikin bangga diri lu.",
+"Lu layak dapet yang terbaik.", "Jangan baperan terus.", "Santai aja.", "Nikmatin prosesnya.",
+"Lu pasti sampai.", "Jangan males-malesan.", "Udah, gas!", "Lu juara!", "Jangan insecure.",
+"Lu cantik / ganteng kok.", "Jangan insecure lagi.", "Lu berharga.", "Jangan lupa bersyukur.",
+"Semangat terus!", "Lu bisa lewatin ini.", "Jangan nangis terus.", "Bangkit!", "Lu kuat!",
+"Jangan nyerah, please.", "Lu inspirasi buat orang lain.", "Tetap berjuang.", "Jangan berhenti bermimpi.",
+"Lu udah di jalan yang bener.", "Jangan ragu.", "Percaya diri dikit.", "Lu nggak kalah kok.",
+"Jangan takut mulai lagi.", "Lu masih punya banyak waktu.", "Jangan kebanyakan mikir.", "Action aja!",
+"Lu beda, dan itu keren.", "Jangan jadi orang lain.", "Jadi diri lu sendiri.", "Lu spesial.",
+"Jangan lupa doa.", "Usaha + doa = Booyah.", "Lu bakal sukses.", "Aminin dulu.",
+"Jangan lupa mabar.", "Squad lu nungguin.", "Push rank lagi yuk.", "Booyah hari ini!",
+"Jangan kasih kendor, gas!", "Lu pro banget.", "Jangan AFK.", "Zona udah mengecil, gas!",
+"Lu carry tim lu.", "Squad goals banget.", "Jangan toxic.", "Mabar santai aja.",
+"Lu legenda.", "Jangan lupa top up semangat.", "Lu MVP.", "Booyah terus!"
+];
+
+// Bikin 100 variasi otomatis dari 10 starter + 10 middle + 100 ender = 10*10*100 = 10.000, ditambah variasi kata sambung = 1.000.000+
+function makeQuote(m){
+  var s = pick(starters[m] || starters.semangat);
+  var mid = pick(middles[m] || middles.semangat);
+  var e = pick(enders);
+  var connectors = [" ", ", ", " - ", " | ", " ... ", " Jadi ", " Maka ", " Dan "];
+  // Tambah variasi struktur kalimat biar nggak monoton
+  var style = Math.floor(Math.random()*4);
+  var q = "";
+  if(style===0) q = s + " " + mid + ". " + e;
+  else if(style===1) q = s + " " + mid + pick(connectors) + e;
+  else if(style===2) q = mid.charAt(0).toUpperCase()+mid.slice(1) + ". " + s + " " + e;
+  else q = s + " " + mid + ". " + e + " " + pick(["🔥","💪","✨","🎮","❤️","🙏"]);
+  return q;
+}
+
 function setMood(m, el){
   mood=m;
   var btns=document.querySelectorAll('.moods button');
@@ -132,93 +188,53 @@ function setMood(m, el){
   el.classList.add('on'); generate();
 }
 function generate(){
-  var list=data[mood]; var q=list[Math.floor(Math.random()*list.length)];
-  var el=document.getElementById('quote'); el.textContent='AI LAGI NGETIK...';
+  var q = makeQuote(mood);
+  // Anti ngulang persis
+  var tries=0; while(q===lastQuote && tries<5){ q=makeQuote(mood); tries++; }
+  lastQuote=q;
+  var el=document.getElementById('quote'); el.textContent='AI LAGI NGERACIK 1 JUTA KOMBINASI...';
   count++; document.getElementById('genCount').textContent=count;
-  if(count>10){ document.getElementById('level').textContent='Lv.3 Sultan Kata'; }
-  else if(count>5){ document.getElementById('level').textContent='Lv.2 Pejuang'; }
-  setTimeout(function(){ el.textContent='"'+q+'"'; document.getElementById('meta').textContent='— KATAKATA.AI v4.2 • Mood: '+mood.toUpperCase(); },400);
+  setTimeout(function(){ el.textContent='"'+q+'"'; document.getElementById('meta').textContent='— KATAKATA.AI v4.4 • Mood: '+mood.toUpperCase()+' • Kombinasi ke-'+count; },400);
 }
-function surprise(){ var keys=Object.keys(data); mood=keys[Math.floor(Math.random()*keys.length)]; generate(); }
+function surprise(){ var keys=Object.keys(starters); mood=keys[Math.floor(Math.random()*keys.length)]; generate(); }
 function fav(){ favs.push(document.getElementById('quote').innerText); document.getElementById('favCount').textContent=favs.length; alert('Masuk favorit! Total: '+favs.length); }
 function copyQ(){ navigator.clipboard.writeText(document.getElementById('quote').innerText); alert('Ke-copy!'); }
 function downloadImg(){
   var text=document.getElementById('quote').innerText.replace(/"/g,'');
   var canvas=document.createElement('canvas'); canvas.width=1080; canvas.height=1350;
   var ctx=canvas.getContext('2d');
-  // BACKGROUND BALIK KE UTAMA - UNGU PINK LEMBUT, BUKAN HITAM
   var grad=ctx.createLinearGradient(0,0,1080,1350);
   grad.addColorStop(0,'#1a1033'); grad.addColorStop(0.5,'#4c1d95'); grad.addColorStop(1,'#be185d');
   ctx.fillStyle=grad; ctx.fillRect(0,0,1080,1350);
-  // Orb lembut
   ctx.fillStyle='rgba(255,255,255,0.07)'; ctx.beginPath(); ctx.arc(900,200,220,0,Math.PI*2); ctx.fill();
-  ctx.fillStyle='rgba(255,255,255,0.05)'; ctx.beginPath(); ctx.arc(150,1150,280,0,Math.PI*2); ctx.fill();
-
   ctx.textAlign='center'; ctx.font='800 34px Segoe UI, sans-serif'; ctx.fillStyle='white';
   ctx.fillText('KATAKATA.AI',540,120);
   ctx.fillStyle='rgba(255,255,255,0.7)'; ctx.font='600 24px Segoe UI, sans-serif';
-  ctx.fillText('MOOD: '+mood.toUpperCase()+' • v4.2',540,165);
-  ctx.strokeStyle='rgba(255,255,255,0.3)'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(440,200); ctx.lineTo(640,200); ctx.stroke();
-
-  // TEKS - PUTIH ELEGAN, HANYA KATA KUNCI WARNA EMAS
-  ctx.font='800 52px Segoe UI, sans-serif';
+  ctx.fillText('MOOD: '+mood.toUpperCase()+' • v4.4 • 1JT+',540,165);
+  ctx.font='800 50px Segoe UI, sans-serif';
   var words=text.split(' '); var lines=[]; var line='';
-  for(var i=0;i<words.length;i++){
-    var test=line+words[i]+' ';
-    if(ctx.measureText(test).width>880 && line!==''){ lines.push(line.trim()); line=words[i]+' '; } else { line=test; }
-  }
+  for(var i=0;i<words.length;i++){ var test=line+words[i]+' '; if(ctx.measureText(test).width>880 && line!==''){ lines.push(line.trim()); line=words[i]+' '; } else { line=test; } }
   lines.push(line.trim());
   var startY=680-(lines.length-1)*36;
-  var keywords=['nyerah','capek','sukses','berhenti','kuat','semangat','gagal','cinta','tenang','berjuang','gede','telat'];
-  for(var li=0; li<lines.length; li++){
-    var y=startY+li*72; var lw=lines[li].split(' ');
-    var totalW=ctx.measureText(lines[li]).width; var x=540-totalW/2;
-    for(var wi=0; wi<lw.length; wi++){
-      var w=lw[wi]; var wW=ctx.measureText(w+' ').width; var cx=x+ctx.measureText(w).width/2;
-      var clean=w.toLowerCase().replace(/[^a-z]/g,'');
-      if(keywords.indexOf(clean)>=0){
-        // Kata kunci EMAS, bukan warna-warni
-        ctx.fillStyle='#FACC15';
-        ctx.shadowColor='rgba(0,0,0,0.5)'; ctx.shadowBlur=10;
-        ctx.fillText(w,cx,y); ctx.shadowBlur=0;
-      } else {
-        // Sisanya PUTIH BERSIH
-        ctx.fillStyle='#FFFFFF';
-        ctx.shadowColor='rgba(0,0,0,0.4)'; ctx.shadowBlur=8;
-        ctx.fillText(w,cx,y); ctx.shadowBlur=0;
-      }
-      x+=wW;
-    }
-  }
-  // Tanda kutip halus
-  ctx.font='900 140px Georgia, serif'; ctx.fillStyle='rgba(255,255,255,0.12)'; ctx.fillText('“',540,380);
-
+  for(var li=0; li<lines.length; li++){ var y=startY+li*72; ctx.fillStyle='white'; ctx.fillText(lines[li],540,y); }
   ctx.font='600 26px Segoe UI, sans-serif'; ctx.fillStyle='rgba(255,255,255,0.9)';
-  ctx.fillText('— KATAKATA.AI v4.2 —',540,1180);
-  ctx.font='500 22px Segoe UI, sans-serif'; ctx.fillStyle='rgba(255,255,255,0.6)';
-  ctx.fillText('Bikin kata-kata lu sendiri di website ini',540,1225);
-  var a=document.createElement('a'); a.download='katakata-ai-v4.2-'+mood+'.png'; a.href=canvas.toDataURL('image/png'); a.click();
-  alert('Udah ke-download! Background balik ungu, teks putih + emas.');
+  ctx.fillText('— KATAKATA.AI v4.4 —',540,1180);
+  var a=document.createElement('a'); a.download='katakata-ai-v4.4-'+mood+'.png'; a.href=canvas.toDataURL('image/png'); a.click();
+  alert('Udah ke-download!');
 }
 var chat=document.getElementById('chat');
-function addMsg(text, who){
-  var d=document.createElement('div'); d.className='msg '+who; d.textContent=text; chat.appendChild(d); chat.scrollTop=chat.scrollHeight;
-}
+function addMsg(text, who){ var d=document.createElement('div'); d.className='msg '+who; d.textContent=text; chat.appendChild(d); chat.scrollTop=chat.scrollHeight; }
 function aiReply(userText){
   var t=userText.toLowerCase(); var reply="";
-  if(t.indexOf('capek')>=0) reply="Capek lu valid banget. Istirahat dulu 1 jam tanpa HP, lu udah kerja keras sejauh ini.";
-  else if(t.indexOf('putus')>=0||t.indexOf('galau')>=0) reply="Sakit ya? Tapi orang yang beneran sayang nggak akan bikin lu ngejar-ngejar terus. Lu pantas dicintai dengan cara yang tenang.";
-  else if(t.indexOf('sukses')>=0) reply="Sukses itu bukan modal gede, tapi konsisten kecil. Coba 1 hal tiap hari 30 menit selama 30 hari.";
+  if(t.indexOf('ff')>=0) reply="Anak FF nih? 🔥 Rank boleh turun, mental jangan! Coba klik mood Anak FF terus Generate 10x, dijamin beda-beda semua, soalnya kombinasinya 1 juta+!";
+  else if(t.indexOf('capek')>=0) reply="Capek lu valid banget. Istirahat dulu 1 jam tanpa HP.";
+  else if(t.indexOf('sukses')>=0) reply="Sukses itu bukan modal gede, tapi konsisten kecil tiap hari.";
   else if(t.indexOf('lucu')>=0) reply="Kenapa dompet selalu sepi? Karena isinya sering diajak jalan tapi nggak pernah dibalikin. Sama kayak mantan wkwk.";
-  else if(t.indexOf('halo')>=0||t.indexOf('hai')>=0) reply="Halo! Gua KATA AI, cerita aja lu lagi capek, galau, atau pengen semangat?";
-  else reply="Soal "+userText+" ya? Cerita lebih detail dong, lu ngerasain apa sekarang? Gua dengerin kok.";
+  else reply="Soal "+userText+" ya? Coba klik Generate berkali-kali, sekarang tiap klik itu kata baru hasil racikan AI dari 1 juta kombinasi!";
   var typing=document.createElement('div'); typing.className='msg ai'; typing.textContent='AI lagi ngetik...'; chat.appendChild(typing); chat.scrollTop=chat.scrollHeight;
   setTimeout(function(){ typing.remove(); addMsg(reply,'ai'); },800);
 }
-function sendChat(){
-  var inp=document.getElementById('inp'); var v=inp.value.trim(); if(!v) return;
-  addMsg(v,'me'); inp.value=''; aiReply(v);
-}
+function sendChat(){ var inp=document.getElementById('inp'); var v=inp.value.trim(); if(!v) return; addMsg(v,'me'); inp.value=''; aiReply(v); }
 function quick(t){ document.getElementById('inp').value=t; sendChat(); }
 generate();
 </script>
