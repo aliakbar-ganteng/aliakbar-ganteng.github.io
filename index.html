@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KATAKATA.AKBAR - Kata-Kata Keren + AI</title>
+<title>KATAKATA.AI v4 - Kata-Kata Grafiti + AI</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
 body{background:#080810;color:#fff;min-height:100vh;overflow-x:hidden}
@@ -13,21 +13,28 @@ body.light{background:#f2f2ff;color:#111}
 .o2{width:350px;height:350px;background:#ec4899;bottom:-80px;right:-80px;animation:m 10s infinite alternate-reverse}
 @keyframes m{to{transform:translate(40px,30px) scale(1.1)}}
 header{max-width:1000px;margin:auto;padding:20px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:24px;font-weight:900}.logo i{font-style:normal;background:linear-gradient(90deg,#facc15,#f472b6,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.logo{font-size:24px;font-weight:900}.logo i{font-style:normal;background:linear-gradient(90deg,#facc15,#f472b6,#22d3ee);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 .top{display:flex;gap:8px}
 .pill{padding:9px 14px;border-radius:999px;border:1px solid #ffffff22;background:#ffffff10;color:inherit;cursor:pointer;font-weight:700;font-size:13px}
 .wrap{max-width:1000px;margin:auto;padding:0 16px 40px;display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
 @media(max-width:800px){.wrap{grid-template-columns:1fr}}
 .card{background:#ffffff0d;border:1px solid #ffffff1a;border-radius:24px;padding:22px;backdrop-filter:blur(12px)}
 body.light .card{background:#fff;box-shadow:0 10px 30px #00000010}
-h1{font-size:38px;line-height:1.05;letter-spacing:-1.5px}h1 span{background:linear-gradient(90deg,#facc15,#f472b6,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+h1{font-size:38px;line-height:1.05;letter-spacing:-1.5px}h1 span{background:linear-gradient(90deg,#facc15,#f472b6,#22d3ee);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 .sub{opacity:.7;margin:10px 0 16px;font-size:14px}
 .moods{display:flex;flex-wrap:wrap;gap:8px}
 .moods button{padding:9px 13px;border-radius:999px;border:1px solid #ffffff22;background:#ffffff0a;color:inherit;cursor:pointer;font-weight:700;font-size:13px}
 .moods button.on{background:#fff;color:#000}
-.quote-box{min-height:170px;background:#00000030;border:1px solid #ffffff14;border-radius:18px;padding:20px;display:flex;flex-direction:column;justify-content:center;margin-top:16px}
+.quote-box{min-height:170px;background:#00000030;border:1px solid #ffffff14;border-radius:18px;padding:20px;display:flex;flex-direction:column;justify-content:center;margin-top:16px;overflow:hidden}
 body.light .quote-box{background:#f8f8ff}
-#quote{font-size:23px;font-weight:800;line-height:1.4}
+#quote{
+  font-family:'Arial Black',Impact,sans-serif;
+  font-size:26px;font-weight:900;line-height:1.35;text-transform:uppercase;letter-spacing:.5px;
+  background:linear-gradient(90deg,#FACC15 0%,#F472B6 35%,#22D3EE 65%,#A78BFA 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(3px 3px 0 #000) drop-shadow(-1px -1px 0 #000) drop-shadow(0 0 12px rgba(236,72,153,.6));
+  transform:rotate(-1deg);
+}
 #meta{opacity:.6;font-size:12px;margin-top:10px}
 .row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
 .btn{padding:13px 18px;border-radius:999px;border:none;cursor:pointer;font-weight:800}
@@ -60,7 +67,7 @@ body.light .ai{background:#eee}
 <body>
 <div class="orb o1"></div><div class="orb o2"></div>
 <header>
-<div class="logo">KATAKATA.<i>AKBAR</i></div>
+<div class="logo">KATAKATA.<i>AI</i> v4</div>
 <div class="top">
 <button class="pill" onclick="surprise()">🎲 Surprise Me</button>
 <button class="pill" onclick="document.body.classList.toggle('light')">🌙 / ☀️</button>
@@ -72,7 +79,7 @@ body.light .ai{background:#eee}
 <h1>Kata-kata yang<br><span>ngena banget.</span></h1>
 <p class="sub">Pilih mood lu, AI bikinin kata-kata + di kanan lu bisa curhat langsung ke AI.</p>
 <div class="moods" id="moods"></div>
-<div class="quote-box"><div id="quote">Klik Generate, AI lagi siapin kata-kata terbaik buat lu...</div><div id="meta">— KATAKATA.AKBAR • Siap bikin lu semangat</div></div>
+<div class="quote-box"><div id="quote">Klik Generate, AI lagi siapin kata-kata terbaik buat lu...</div><div id="meta">— KATAKATA.AI v4 • Siap bikin lu semangat</div></div>
 <div class="row">
 <button class="btn primary" onclick="generate()">✨ Generate AI</button>
 <button class="btn ghost" onclick="fav()">❤️ <span id="favCount">0</span></button>
@@ -102,7 +109,7 @@ body.light .ai{background:#eee}
 <input id="inp" placeholder="Curhat apa aja ke AI..." onkeydown="if(event.key==='Enter') sendChat()">
 <button class="send" onclick="sendChat()">➤</button>
 </div>
-<div class="small">KATAKATA.AKBAR • AI mode simulasi pintar</div>
+<div class="small">KATAKATA.AI v4 • AI mode simulasi pintar</div>
 </div>
 </div>
 
@@ -119,127 +126,3 @@ insecure:["Lu ngerasa kurang karena lu bandingin belakang layar lu sama highligh
 capek:["Istirahat itu bukan nyerah, itu ngecas biar bisa jalan lagi.","Gapapa pelan, yang penting lu nggak berhenti."],
 bersyukur:["Lu masih bisa baca ini aja udah nikmat yang sering lu lupain.","Bersyukur bikin yang sedikit terasa cukup, ngeluh bikin yang banyak terasa kurang."]
 };
-const moodBox=document.getElementById('moods');
-moods.forEach(([k,label],i)=>{
-  const b=document.createElement('button'); b.textContent=label; if(i==0)b.className='on';
-  b.onclick=()=>{mood=k; document.querySelectorAll('.moods button').forEach(x=>x.classList.remove('on')); b.classList.add('on'); generate();}
-  moodBox.appendChild(b);
-});
-function generate(){
-  const list=data[mood]; const q=list[Math.floor(Math.random()*list.length)];
-  const el=document.getElementById('quote'); el.textContent='AI lagi ngetik...';
-  count++; document.getElementById('genCount').textContent=count;
-  document.getElementById('level').textContent = count>10?'Lv.3 Sultan Kata':count>5?'Lv.2 Pejuang':'Lv.1 Newbie';
-  setTimeout(()=>{el.textContent='"'+q+'"'; document.getElementById('meta').textContent='— KATAKATA.AKBAR • Mood: '+mood.toUpperCase();},500);
-}
-function surprise(){ const keys=Object.keys(data); mood=keys[Math.floor(Math.random()*keys.length)]; generate(); }
-function fav(){ favs.push(document.getElementById('quote').innerText); document.getElementById('favCount').textContent=favs.length; alert('Masuk favorit! ❤️ Total: '+favs.length); }
-function copyQ(){ navigator.clipboard.writeText(document.getElementById('quote').innerText); alert('Ke-copy!'); }
-
-// === JADI GAMBAR - AKBAR + GRADIENT + HIGHLIGHT KATA KUNCI ===
-function downloadImg(){
-  const text = document.getElementById('quote').innerText.replace(/"/g,'');
-  const canvas = document.createElement('canvas');
-  canvas.width = 1080; canvas.height = 1350;
-  const ctx = canvas.getContext('2d');
-  const grad = ctx.createLinearGradient(0,0,1080,1350);
-  grad.addColorStop(0,'#0B001E'); grad.addColorStop(0.5,'#2A0A5E'); grad.addColorStop(1,'#7A0C4A');
-  ctx.fillStyle = grad; ctx.fillRect(0,0,1080,1350);
-  ctx.fillStyle='rgba(167,139,250,0.25)'; ctx.beginPath(); ctx.arc(920,180,240,0,Math.PI*2); ctx.fill();
-  ctx.fillStyle='rgba(244,114,182,0.20)'; ctx.beginPath(); ctx.arc(120,1180,300,0,Math.PI*2); ctx.fill();
-  ctx.fillStyle='rgba(250,204,21,0.12)'; ctx.beginPath(); ctx.arc(950,1050,140,0,Math.PI*2); ctx.fill();
-
-  ctx.textAlign='center';
-  ctx.font='900 38px Segoe UI, sans-serif';
-  const headGrad = ctx.createLinearGradient(380,0,700,0);
-  headGrad.addColorStop(0,'#FACC15'); headGrad.addColorStop(0.5,'#F472B6'); headGrad.addColorStop(1,'#A78BFA');
-  ctx.fillStyle = headGrad;
-  ctx.fillText('KATAKATA.AKBAR', 540, 120);
-  ctx.fillStyle='rgba(255,255,255,0.75)'; ctx.font='700 24px Segoe UI, sans-serif';
-  ctx.fillText('MOOD: ' + mood.toUpperCase(), 540, 165);
-  const lineGrad = ctx.createLinearGradient(400,0,680,0);
-  lineGrad.addColorStop(0,'#FACC15'); lineGrad.addColorStop(1,'#EC4899');
-  ctx.strokeStyle=lineGrad; ctx.lineWidth=4; ctx.beginPath(); ctx.moveTo(400,200); ctx.lineTo(680,200); ctx.stroke();
-  ctx.font='900 180px Georgia, serif'; ctx.fillStyle='rgba(250,204,21,0.22)';
-  ctx.fillText('“', 540, 400);
-
-  // Kata kunci yang di-highlight
-  const keywords = ['nyerah','capek','sukses','berhenti','kuat','semangat','gagal','cinta','tenang','berjuang','diam','berisik'];
-  ctx.font='900 54px Segoe UI, sans-serif';
-  const words = text.split(' '); let lines=[]; let line='';
-  words.forEach(w=>{
-    let test = line + w + ' ';
-    if(ctx.measureText(test).width > 860 && line!==''){ lines.push(line.trim()); line=w+' '; }
-    else line=test;
-  });
-  lines.push(line.trim());
-  let startY = 680 - (lines.length-1)*38;
-
-  lines.forEach((l,i)=>{
-    const y = startY + i*78;
-    const lineWords = l.split(' ');
-    let totalW = ctx.measureText(l).width;
-    let x = 540 - totalW/2;
-    lineWords.forEach(w=>{
-      const clean = w.toLowerCase().replace(/[^a-z]/g,'');
-      const isKey = keywords.includes(clean);
-      const wW = ctx.measureText(w+' ').width;
-      if(isKey){
-        // Kotak highlight kuning di belakang kata kunci
-        ctx.fillStyle='#FACC15';
-        const bw = ctx.measureText(w).width + 24;
-        ctx.beginPath(); ctx.roundRect(x-12, y-48, bw, 62, 14); ctx.fill();
-        ctx.fillStyle='#111'; ctx.shadowBlur=0;
-        ctx.fillText(w, x + ctx.measureText(w).width/2, y);
-      } else {
-        const tg = ctx.createLinearGradient(150,0,930,0);
-        tg.addColorStop(0,'#FEF08A'); tg.addColorStop(0.45,'#F472B6'); tg.addColorStop(1,'#C4B5FD');
-        ctx.shadowColor='rgba(236,72,153,0.7)'; ctx.shadowBlur=20;
-        ctx.fillStyle = tg;
-        ctx.lineWidth=2; ctx.strokeStyle='rgba(0,0,0,0.35)';
-        ctx.strokeText(w, x + ctx.measureText(w).width/2, y);
-        ctx.fillText(w, x + ctx.measureText(w).width/2, y);
-        ctx.shadowBlur=0;
-      }
-      x += wW;
-    });
-  });
-
-  ctx.font='800 28px Segoe UI, sans-serif'; ctx.fillStyle='white';
-  ctx.fillText('— KATAKATA.AKBAR —', 540, 1180);
-  ctx.font='500 22px Segoe UI, sans-serif'; ctx.fillStyle='rgba(255,255,255,0.65)';
-  ctx.fillText('Bikin kata-kata lu sendiri di website ini', 540, 1225);
-  const a = document.createElement('a');
-  a.download = 'katakata-akbar-' + mood + '.png';
-  a.href = canvas.toDataURL('image/png');
-  a.click();
-  alert('Udah ke-download! Sekarang udah KATAKATA.AKBAR + teks gradient + kata kunci highlight kuning.');
-}
-
-const chat=document.getElementById('chat');
-function addMsg(text, who){
-  const d=document.createElement('div'); d.className='msg '+who; d.textContent=text; chat.appendChild(d); chat.scrollTop=chat.scrollHeight; return d;
-}
-function aiReply(userText){
-  const t=userText.toLowerCase(); let reply="";
-  if(t.includes('capek')||t.includes('lelah')) reply="Dengerin, capek lu itu valid banget. Lu udah kerja keras sejauh ini, jangan ngerasa bersalah cuma karena pengen istirahat. Coba deh hari ini, istirahat 1 jam tanpa HP, terus tulis 1 hal kecil yang bisa lu syukurin.";
-  else if(t.includes('putus')||t.includes('diputus')||t.includes('galau')) reply="Sakit ya? Gua paham. Tapi inget, orang yang beneran sayang nggak akan bikin lu ngerasa harus ngejar-ngejar terus. Lu bukan kehilangan dia, lu kehilangan versi lu yang terlalu maksa bertahan.";
-  else if(t.includes('sukses')||t.includes('kaya')||t.includes('uang')) reply="Sukses itu bukan mulai dari modal gede, tapi dari konsisten kecil. Coba 1 hal yang bisa lu lakuin tiap hari 30 menit selama 30 hari. Kalau konsisten, 30 hari lagi lu udah beda jauh.";
-  else if(t.includes('insecure')||t.includes('minder')) reply="Lu insecure karena lu terus bandingin diri lu sama orang yang nunjukin 1% terbaiknya doang. Lu nggak kurang, lu cuma capek jadi orang lain.";
-  else if(t.includes('lucu')||t.includes('ketawa')) reply="Oke dengerin yang lucu: Kenapa dompet selalu sepi? Karena isinya sering diajak jalan-jalan tapi nggak pernah dibalikin. Sama kayak mantan, pergi tapi nggak balik-balik. Wkwk.";
-  else if(t.includes('cinta')||t.includes('sayang')||t.includes('gebetan')) reply="Jangan kejar yang bikin lu insecure, kejar yang bikin lu jadi versi lebih baik. Kalau dia bikin lu tenang, jaga. Kalau bikin lu nangis terus, lepas.";
-  else if(t.includes('halo')||t.includes('hai')) reply="Halo! Akhirnya lu dateng juga. Gua KATA AI, temen curhat lu. Cerita aja, lu lagi capek, galau, atau lagi pengen semangat?";
-  else reply=`Soal "${userText}" ya? Gua dengerin kok. Cerita aja lebih detail, lu ngerasain apa sekarang? Takut, capek, marah, atau bingung? Gua bantu ubah jadi kata-kata yang ngena buat lu.`;
-  const typing=document.createElement('div'); typing.className='msg ai typing'; typing.innerHTML='<i></i><i></i><i></i>'; chat.appendChild(typing); chat.scrollTop=chat.scrollHeight;
-  setTimeout(()=>{ typing.remove(); addMsg(reply,'ai'); }, 900);
-}
-function sendChat(){
-  const inp=document.getElementById('inp'); const v=inp.value.trim(); if(!v) return;
-  addMsg(v,'me'); inp.value=''; aiReply(v);
-}
-function quick(t){ document.getElementById('inp').value=t; sendChat(); }
-addMsg("Halo! Gua KATA AI 🤖 Cerita aja, lu lagi ngerasain apa hari ini? Gua bakal bales + bikinin kata-kata khusus buat lu.",'ai');
-generate();
-</script>
-</body>
-</html>
