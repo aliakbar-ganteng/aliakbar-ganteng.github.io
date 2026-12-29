@@ -3,156 +3,168 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KATAKATA.AI - Kata-Kata Keren</title>
+<title>KATAKATA.AI v2 - AI Curhat & Kata-Kata</title>
 <style>
-  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
-  body{background:#0f0f1a;color:white;min-height:100vh;transition:.3s;overflow-x:hidden}
-  body.light{background:#f5f5ff;color:#111}
-  .bg{position:fixed;inset:0;background:radial-gradient(circle at 20% 20%,#7c3aed55,transparent 40%),radial-gradient(circle at 80% 80%,#ec489955,transparent 40%);z-index:-1;animation:float 6s ease-in-out infinite}
-  @keyframes float{0%,100%{opacity:.7}50%{opacity:1}}
-  header{max-width:900px;margin:auto;padding:24px 20px;display:flex;justify-content:space-between;align-items:center}
-  .logo{font-size:26px;font-weight:900;letter-spacing:-1px}
-  .logo span{color:#a78bfa}
-  .toggle{border:1px solid #ffffff33;background:#ffffff11;color:inherit;padding:9px 16px;border-radius:999px;cursor:pointer;font-weight:700}
-  main{max-width:750px;margin:20px auto;padding:0 20px;text-align:center}
-  .badge{display:inline-block;background:#a78bfa22;border:1px solid #a78bfa55;color:#c4b5fd;padding:7px 16px;border-radius:999px;font-size:13px;font-weight:700}
-  h1{font-size:clamp(36px,6vw,58px);line-height:1.05;margin:18px 0 10px;letter-spacing:-2px}
-  h1 span{background:linear-gradient(90deg,#a78bfa,#f472b6,#facc15);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-  p.sub{opacity:.7;font-size:16px}
-  .moods{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:28px 0 18px}
-  .moods button{border:1px solid #ffffff22;background:#ffffff0d;color:inherit;padding:10px 18px;border-radius:999px;cursor:pointer;font-weight:700}
-  .moods button.active{background:white;color:black;border-color:white}
-  body.light .moods button.active{background:black;color:white}
-  .card{background:#ffffff0f;border:1px solid #ffffff1f;border-radius:24px;padding:32px 28px;min-height:220px;display:flex;flex-direction:column;justify-content:center;backdrop-filter:blur(10px);box-shadow:0 20px 50px #00000033}
-  body.light .card{background:white}
-  #quote{font-size:clamp(22px,3.5vw,30px);font-weight:800;line-height:1.4}
-  #author{margin-top:16px;opacity:.6;font-size:14px}
-  .typing{color:#a78bfa}
-  .actions{display:flex;gap:12px;justify-content:center;margin-top:20px;flex-wrap:wrap}
-  .btn{padding:14px 22px;border-radius:999px;border:none;cursor:pointer;font-weight:800;font-size:15px}
-  .primary{background:linear-gradient(90deg,#7c3aed,#ec4899);color:white;box-shadow:0 10px 30px #7c3aed55}
-  .secondary{background:#ffffff15;color:inherit;border:1px solid #ffffff22}
-  .ai-box{margin-top:24px;background:#00000033;border:1px solid #ffffff1a;border-radius:18px;padding:16px;text-align:left}
-  .ai-box b{color:#c4b5fd}
-  .ai-box input{width:100%;margin-top:10px;padding:13px 14px;border-radius:12px;border:1px solid #ffffff22;background:#ffffff0d;color:inherit;outline:none}
-  .ai-box input::placeholder{color:#999}
-  footer{padding:30px;text-align:center;opacity:.5;font-size:13px}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
+body{background:#080810;color:#fff;min-height:100vh;overflow-x:hidden}
+body.light{background:#f2f2ff;color:#111}
+.orb{position:fixed;border-radius:50%;filter:blur(80px);z-index:-1;opacity:.6}
+.o1{width:400px;height:400px;background:#7c3aed;top:-100px;left:-100px;animation:m 8s infinite alternate}
+.o2{width:350px;height:350px;background:#ec4899;bottom:-80px;right:-80px;animation:m 10s infinite alternate-reverse}
+@keyframes m{to{transform:translate(40px,30px) scale(1.1)}}
+header{max-width:1000px;margin:auto;padding:20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:24px;font-weight:900}.logo i{font-style:normal;background:linear-gradient(90deg,#a78bfa,#f472b6);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.top{display:flex;gap:8px}
+.pill{padding:9px 14px;border-radius:999px;border:1px solid #ffffff22;background:#ffffff10;color:inherit;cursor:pointer;font-weight:700;font-size:13px}
+.wrap{max-width:1000px;margin:auto;padding:0 16px 40px;display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
+@media(max-width:800px){.wrap{grid-template-columns:1fr}}
+.card{background:#ffffff0d;border:1px solid #ffffff1a;border-radius:24px;padding:22px;backdrop-filter:blur(12px)}
+body.light .card{background:#fff;box-shadow:0 10px 30px #00000010}
+h1{font-size:38px;line-height:1.05;letter-spacing:-1.5px}h1 span{background:linear-gradient(90deg,#a78bfa,#f472b6,#fbbf24);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sub{opacity:.7;margin:10px 0 16px;font-size:14px}
+.moods{display:flex;flex-wrap:wrap;gap:8px}
+.moods button{padding:9px 13px;border-radius:999px;border:1px solid #ffffff22;background:#ffffff0a;color:inherit;cursor:pointer;font-weight:700;font-size:13px}
+.moods button.on{background:#fff;color:#000}
+.quote-box{min-height:170px;background:#00000030;border:1px solid #ffffff14;border-radius:18px;padding:20px;display:flex;flex-direction:column;justify-content:center;margin-top:16px}
+body.light .quote-box{background:#f8f8ff}
+#quote{font-size:23px;font-weight:800;line-height:1.4}
+#meta{opacity:.6;font-size:12px;margin-top:10px}
+.row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.btn{padding:13px 18px;border-radius:999px;border:none;cursor:pointer;font-weight:800}
+.primary{background:linear-gradient(90deg,#7c3aed,#ec4899);color:#fff;flex:1}
+.ghost{background:#ffffff12;color:inherit;border:1px solid #ffffff22}
+.stats{display:flex;gap:10px;margin-top:14px}
+.stat{flex:1;text-align:center;background:#ffffff0a;border:1px solid #ffffff12;border-radius:14px;padding:10px}
+.stat b{font-size:18px;display:block}.stat span{font-size:11px;opacity:.6}
+/* AI CHAT */
+.chat-head{display:flex;align-items:center;gap:10px}
+.avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#ec4899);display:grid;place-items:center;font-size:20px}
+.dot{width:9px;height:9px;background:#22c55e;border-radius:50%;display:inline-block}
+#chat{height:340px;overflow:auto;display:flex;flex-direction:column;gap:10px;margin:14px 0;padding-right:4px}
+.msg{max-width:85%;padding:11px 14px;border-radius:18px;font-size:14px;line-height:1.5;animation:pop .25s}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.me{align-self:flex-end;background:#7c3aed;color:#fff;border-bottom-right-radius:6px}
+.ai{align-self:flex-start;background:#ffffff12;border-bottom-left-radius:6px}
+body.light .ai{background:#eee}
+.typing{display:flex;gap:4px;padding:12px 14px}
+.typing i{width:7px;height:7px;background:#fff;border-radius:50%;animation:b 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes b{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:1;transform:translateY(-4px)}}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.chips button{font-size:12px;padding:7px 11px;border-radius:999px;border:1px solid #ffffff22;background:transparent;color:inherit;cursor:pointer}
+.input-row{display:flex;gap:8px}
+.input-row input{flex:1;padding:13px 14px;border-radius:999px;border:1px solid #ffffff22;background:#ffffff0a;color:inherit;outline:none}
+.send{width:48px;height:48px;border-radius:50%;border:none;background:linear-gradient(90deg,#7c3aed,#ec4899);color:#fff;font-size:18px;cursor:pointer}
+.small{font-size:11px;opacity:.5;margin-top:10px;text-align:center}
 </style>
 </head>
 <body>
-<div class="bg"></div>
+<div class="orb o1"></div><div class="orb o2"></div>
 <header>
-  <div class="logo">KATAKATA<span>.AI</span></div>
-  <button class="toggle" onclick="toggleMode()">🌙 / ☀️ Mode</button>
+<div class="logo">KATAKATA.<i>AI</i> v2</div>
+<div class="top">
+<button class="pill" onclick="surprise()">🎲 Surprise Me</button>
+<button class="pill" onclick="document.body.classList.toggle('light')">🌙 / ☀️</button>
+</div>
 </header>
 
-<main>
-  <div class="badge">✨ MODE AI AKTIF • 100+ KATA-KATA</div>
-  <h1>Kata-kata yang<br><span>kena di hati.</span></h1>
-  <p class="sub">Pilih mood lu, biar AI yang bikinin kata-katanya.</p>
+<div class="wrap">
+<!-- KIRI -->
+<div class="card">
+<h1>Kata-kata yang<br><span>ngena banget.</span></h1>
+<p class="sub">Pilih mood lu, AI bikinin kata-kata + di kanan lu bisa curhat langsung ke AI.</p>
+<div class="moods" id="moods"></div>
+<div class="quote-box"><div id="quote">Klik Generate, AI lagi siapin kata-kata terbaik buat lu...</div><div id="meta">— KATAKATA.AI • Siap bikin lu semangat</div></div>
+<div class="row">
+<button class="btn primary" onclick="generate()">✨ Generate AI</button>
+<button class="btn ghost" onclick="fav()">❤️ <span id="favCount">0</span> Favorit</button>
+<button class="btn ghost" onclick="copyQ()">📋 Salin</button>
+<button class="btn ghost" onclick="downloadImg()">🖼️ Jadi Gambar</button>
+</div>
+<div class="stats">
+<div class="stat"><b id="genCount">0</b><span>GENERATE</span></div>
+<div class="stat"><b id="level">Lv.1 Newbie</b><span>LEVEL LU</span></div>
+<div class="stat"><b>🔥 <span id="streak">1</span> Hari</b><span>STREAK</span></div>
+</div>
+</div>
 
-  <div class="moods" id="moods">
-    <button class="active" onclick="setMood('semangat',this)">🔥 Semangat</button>
-    <button onclick="setMood('galau',this)">💔 Galau</button>
-    <button onclick="setMood('cinta',this)">❤️ Cinta</button>
-    <button onclick="setMood('sukses',this)">💰 Sukses</button>
-    <button onclick="setMood('lucu',this)">😂 Lucu</button>
-  </div>
-
-  <div class="card">
-    <div id="quote">Klik tombol Generate, biar AI bikinin kata-kata buat lu hari ini.</div>
-    <div id="author">— KATAKATA.AI</div>
-  </div>
-
-  <div class="actions">
-    <button class="btn primary" onclick="generate()">✨ Generate Kata-Kata AI</button>
-    <button class="btn secondary" onclick="copyText()">📋 Salin</button>
-    <button class="btn secondary" onclick="shareWA()">💬 Share WA</button>
-  </div>
-
-  <div class="ai-box">
-    <b>🤖 Tanya AI:</b> <span style="opacity:.7">Ketik tema bebas, contoh: "capek kerja" / "ditolak gebetan" / "mau sukses"</span>
-    <input id="prompt" placeholder="Ketik tema lu di sini... lalu tekan Enter" onkeydown="if(event.key==='Enter') generateCustom()">
-    <div style="margin-top:10px"><button class="btn primary" style="padding:10px 18px" onclick="generateCustom()">Tanya AI →</button></div>
-  </div>
-</main>
-<footer>Dibuat dengan ♥ • KATAKATA.AI • 2026</footer>
+<!-- KANAN AI CHAT -->
+<div class="card">
+<div class="chat-head">
+<div class="avatar">🤖</div>
+<div><b>KATA AI</b> <span class="dot"></span> <span style="font-size:12px;opacity:.6">Online • Balas < 1 detik</span><div style="font-size:12px;opacity:.6">Temen curhat lu yang nggak nge-judge</div></div>
+</div>
+<div id="chat"></div>
+<div class="chips">
+<button onclick="quick('Aku lagi capek banget')">😩 Aku capek</button>
+<button onclick="quick('Aku baru diputusin')">💔 Diputusin</button>
+<button onclick="quick('Aku mau sukses tapi bingung mulai dari mana')">💰 Mau sukses</button>
+<button onclick="quick('Bikinin aku kata-kata lucu dong')">😂 Bikin lucu</button>
+</div>
+<div class="input-row">
+<input id="inp" placeholder="Curhat apa aja ke AI... contoh: aku insecure" onkeydown="if(event.key==='Enter') sendChat()">
+<button class="send" onclick="sendChat()">➤</button>
+</div>
+<div class="small">AI ini mode simulasi pintar • Nggak nyimpen chat lu • 100% aman</div>
+</div>
+</div>
 
 <script>
-let mood = 'semangat';
-const data = {
-  semangat: [
-    ["Capek itu wajar, nyerah itu pilihan. Lu pilih yang mana?","KATAKATA.AI"],
-    ["Jangan nunggu semangat dateng, gerak dulu baru semangat nyusul.","KATAKATA.AI"],
-    ["Lu nggak telat, lu lagi disiapin buat yang lebih gede.","KATAKATA.AI"],
-    ["Hari ini berat, tapi lu lebih kuat dari kemarin.","KATAKATA.AI"],
-    ["Fokus sama proses, hasil nggak pernah ngkhianatin usaha.","KATAKATA.AI"],
-  ],
-  galau: [
-    ["Nggak semua yang pergi itu hilang, sebagian cuma selesai tugasnya.","KATAKATA.AI"],
-    ["Lu nggak gagal, lu cuma lagi belajar lewat cara yang sakit.","KATAKATA.AI"],
-    ["Gapapa nangis, yang penting abis itu bangkit lagi.","KATAKATA.AI"],
-    ["Yang tulus nggak akan pergi cuma karena lu lagi susah.","KATAKATA.AI"],
-  ],
-  cinta: [
-    ["Cinta itu bukan nyari yang sempurna, tapi yang mau berjuang bareng.","KATAKATA.AI"],
-    ["Kalau dia bikin lu tenang, jaga dia. Yang kayak gitu langka.","KATAKATA.AI"],
-    ["Jangan kejar yang bikin lu insecure, kejar yang bikin lu bersyukur.","KATAKATA.AI"],
-    ["Sayang itu bukan kata-kata, tapi konsistensi tiap hari.","KATAKATA.AI"],
-  ],
-  sukses: [
-    ["Sukses itu bukan soal cepat, tapi soal nggak berhenti.","KATAKATA.AI"],
-    ["Orang sukses bukan yang nggak pernah gagal, tapi yang gagalnya paling banyak tapi tetap jalan.","KATAKATA.AI"],
-    ["Kerja dalam diam, biar hasil yang berisik.","KATAKATA.AI"],
-    ["Mimpi lu mahal, jangan dijual murah cuma karena capek.","KATAKATA.AI"],
-  ],
-  lucu: [
-    ["Hidup udah berat, jangan ditambah mikirin dia yang nggak mikirin lu.","KATAKATA.AI"],
-    ["Dompet tipis bukan karena boros, tapi karena gajinya yang diet.","KATAKATA.AI"],
-    ["Mau diet tapi gorengan manggil-manggil terus, gimana?","KATAKATA.AI"],
-    ["Jomblo itu bukan nggak laku, tapi lagi diskon buat orang yang tepat.","KATAKATA.AI"],
-  ]
+let mood='semangat', count=0, favs=[];
+const moods=[['semangat','🔥 Semangat'],['galau','💔 Galau'],['cinta','❤️ Cinta'],['sukses','💰 Sukses'],['lucu','😂 Lucu'],['insecure','😔 Insecure'],['capek','😩 Capek'],['bersyukur','🙏 Syukur']];
+const data={
+semangat:["Capek itu wajar, nyerah itu pilihan. Lu pilih yang mana?","Jangan nunggu semangat, gerak dulu baru semangat nyusul.","Lu nggak telat, lu lagi disiapin buat yang lebih gede."],
+galau:["Nggak semua yang pergi itu hilang, sebagian cuma selesai tugasnya.","Lu nggak gagal, lu cuma belajar lewat cara yang sakit."],
+cinta:["Cinta itu bukan nyari yang sempurna, tapi yang mau berjuang bareng.","Kalau dia bikin lu tenang, jaga dia. Yang kayak gitu langka."],
+sukses:["Sukses itu bukan soal cepat, tapi soal nggak berhenti.","Kerja dalam diam, biar hasil yang berisik."],
+lucu:["Hidup udah berat, jangan ditambah mikirin dia yang nggak mikirin lu.","Dompet tipis bukan karena boros, tapi gajinya yang diet."],
+insecure:["Lu ngerasa kurang karena lu bandingin belakang layar lu sama highlight orang lain.","Lu nggak harus jadi mereka, jadi versi terbaik lu aja udah cukup."],
+capek:["Istirahat itu bukan nyerah, itu ngecas biar bisa jalan lagi.","Gapapa pelan, yang penting lu nggak berhenti."],
+bersyukur:["Lu masih bisa baca ini aja udah nikmat yang sering lu lupain.","Bersyukur bikin yang sedikit terasa cukup, ngeluh bikin yang banyak terasa kurang."]
 };
-
-function setMood(m, el){
-  mood = m;
-  document.querySelectorAll('.moods button').forEach(b=>b.classList.remove('active'));
-  el.classList.add('active');
-  generate();
-}
+const moodBox=document.getElementById('moods');
+moods.forEach(([k,label],i)=>{
+  const b=document.createElement('button'); b.textContent=label; if(i==0)b.className='on';
+  b.onclick=()=>{mood=k; document.querySelectorAll('.moods button').forEach(x=>x.classList.remove('on')); b.classList.add('on'); generate();}
+  moodBox.appendChild(b);
+});
 function generate(){
-  const list = data[mood];
-  const pick = list[Math.floor(Math.random()*list.length)];
-  const q = document.getElementById('quote');
-  q.innerHTML = '<span class="typing">AI lagi ngetik...</span>';
-  setTimeout(()=>{
-    q.textContent = '"' + pick[0] + '"';
-    document.getElementById('author').textContent = '— ' + pick[1] + ' • Mode: ' + mood.toUpperCase();
-  }, 600);
+  const list=data[mood]; const q=list[Math.floor(Math.random()*list.length)];
+  const el=document.getElementById('quote'); el.textContent='AI lagi ngetik...';
+  count++; document.getElementById('genCount').textContent=count;
+  document.getElementById('level').textContent = count>10?'Lv.3 Sultan Kata':count>5?'Lv.2 Pejuang':'Lv.1 Newbie';
+  setTimeout(()=>{el.textContent='"'+q+'"'; document.getElementById('meta').textContent='— KATAKATA.AI • Mood: '+mood.toUpperCase();},500);
 }
-function generateCustom(){
-  const v = document.getElementById('prompt').value.trim();
-  if(!v) return alert('Ketik dulu temanya!');
-  const templates = [
-    `Soal "${v}"? Inget, semua fase berat itu cuma sementara, tapi lu yang ngelewatinnya bakal selamanya jadi lebih kuat.`,
-    `Kalau lu lagi ngerasain "${v}", gapapa. Tarik nafas, pelan-pelan aja. Nggak harus beres hari ini.`,
-    `"${v}" itu bukan akhir cerita lu. Itu cuma bab yang bikin cerita lu makin seru ke depannya.`,
-    `Jangan remehin diri lu gara-gara "${v}". Lu udah ngelewatin banyak hal yang orang lain belum tentu kuat.`
-  ];
-  const pick = templates[Math.floor(Math.random()*templates.length)];
-  document.getElementById('quote').textContent = '"' + pick + '"';
-  document.getElementById('author').textContent = '— AI Custom • Tema: ' + v;
+function surprise(){ const keys=Object.keys(data); mood=keys[Math.floor(Math.random()*keys.length)]; generate(); }
+function fav(){ favs.push(document.getElementById('quote').innerText); document.getElementById('favCount').textContent=favs.length; alert('Masuk favorit! ❤️ Total: '+favs.length); }
+function copyQ(){ navigator.clipboard.writeText(document.getElementById('quote').innerText); alert('Ke-copy!'); }
+function downloadImg(){ alert('Di versi ini, screenshot aja kartunya ya! Nanti gua bikinin yang beneran bisa download PNG di v3 kalau lu mau.'); }
+
+// AI CHAT LOGIC - INI YANG BIKIN KEREN
+const chat=document.getElementById('chat');
+function addMsg(text, who){
+  const d=document.createElement('div'); d.className='msg '+who; d.textContent=text; chat.appendChild(d); chat.scrollTop=chat.scrollHeight; return d;
 }
-function copyText(){
-  const t = document.getElementById('quote').innerText;
-  navigator.clipboard.writeText(t);
-  alert('Udah ke-copy! Tinggal paste di status lu.');
+function aiReply(userText){
+  const t=userText.toLowerCase();
+  let reply="";
+  if(t.includes('capek')||t.includes('lelah')||t.includes('burnout')) reply="Dengerin, capek lu itu valid banget. Lu udah kerja keras sejauh ini, jangan ngerasa bersalah cuma karena pengen istirahat. Coba deh hari ini, istirahat 1 jam tanpa HP, terus tulis 1 hal kecil yang bisa lu syukurin. Besok lu bakal ngerasa beda. Lu mau gua bikinin kata-kata semangat buat lu?";
+  else if(t.includes('putus')||t.includes('diputus')||t.includes('galau')||t.includes('patah hati')) reply="Sakit ya? Gua paham. Tapi inget, orang yang beneran sayang nggak akan bikin lu ngerasa harus ngejar-ngejar terus. Lu bukan kehilangan dia, lu kehilangan versi lu yang terlalu maksa bertahan. Pelan-pelan, lu bakal ketemu yang bikin lu tenang, bukan yang bikin lu overthinking tiap malem.";
+  else if(t.includes('sukses')||t.includes('kaya')||t.includes('uang')||t.includes('bisnis')) reply="Oke, jujur ya. Sukses itu bukan mulai dari modal gede, tapi dari konsisten kecil. Coba jawab: 1 hal yang bisa lu lakuin tiap hari 30 menit selama 30 hari? Kalau lu konsisten, 30 hari lagi lu udah beda jauh dari sekarang. Mau gua bikinin plan 7 hari buat lu?";
+  else if(t.includes('insecure')||t.includes('jelek')||t.includes('minder')) reply="Lu insecure karena lu terus bandingin diri lu sama orang yang nunjukin 1% terbaiknya doang. Padahal lu punya cerita, luka, dan perjuangan yang mereka nggak punya. Lu nggak kurang, lu cuma capek jadi orang lain. Coba jadi diri lu sendiri 1 hari penuh, rasain bedanya.";
+  else if(t.includes('lucu')||t.includes('ketawa')) reply="Oke dengerin yang lucu: Kenapa dompet selalu sepi? Karena isinya sering diajak jalan-jalan tapi nggak pernah dibalikin. Sama kayak mantan, pergi tapi nggak balik-balik. Wkwk, gimana? Lumayan kan? Mau yang lebih receh lagi?";
+  else if(t.includes('cinta')||t.includes('sayang')||t.includes('gebetan')||t.includes('crush')) reply="Soal cinta ya? Nih kunci paling simpel: jangan kejar yang bikin lu insecure, kejar yang bikin lu jadi versi lebih baik dari diri lu. Kalau dia bikin lu tenang, jaga. Kalau dia bikin lu nangis terus, lepas. Lu pantas dicintai dengan cara yang tenang, bukan yang bikin deg-degan karena takut kehilangan.";
+  else if(t.includes('halo')||t.includes('hai')||t.includes('hi')) reply="Halo! Akhirnya lu dateng juga. Gua KATA AI, temen curhat lu. Cerita aja, lu lagi capek, galau, atau lagi pengen semangat? Gua dengerin kok.";
+  else reply=`Soal "${userText}" ya? Gua dengerin kok. Kadang yang lu butuhin bukan solusi, tapi didengerin dulu. Cerita aja lebih detail, lu ngerasain apa sekarang? Takut, capek, marah, atau bingung? Gua bantu ubah jadi kata-kata yang ngena buat lu.`;
+  const typing=document.createElement('div'); typing.className='msg ai typing'; typing.innerHTML='<i></i><i></i><i></i>'; chat.appendChild(typing); chat.scrollTop=chat.scrollHeight;
+  setTimeout(()=>{ typing.remove(); addMsg(reply,'ai'); }, 900);
 }
-function shareWA(){
-  const t = document.getElementById('quote').innerText;
-  window.open('https://wa.me/?text=' + encodeURIComponent(t + ' - via KATAKATA.AI'));
+function sendChat(){
+  const inp=document.getElementById('inp'); const v=inp.value.trim(); if(!v) return;
+  addMsg(v,'me'); inp.value=''; aiReply(v);
 }
-function toggleMode(){ document.body.classList.toggle('light'); }
+function quick(t){ document.getElementById('inp').value=t; sendChat(); }
+addMsg("Halo! Gua KATA AI 🤖 Cerita aja, lu lagi ngerasain apa hari ini? Gua bakal bales + bikinin kata-kata khusus buat lu.",'ai');
 generate();
 </script>
 </body>
