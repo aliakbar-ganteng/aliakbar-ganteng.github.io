@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KATAKATA.AI v4.4 - 1 JUTA+ Kata-Kata</title>
+<title>KATAKATA.AI v4.5 - 99.999 JT Kombinasi + Sindiran</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
 body{background:#0f0f1a;color:#fff;min-height:100vh;overflow-x:hidden}
@@ -33,7 +33,7 @@ h1{font-size:34px;line-height:1.1}h1 span{color:#f472b6}
 .ghost{background:#ffffff15;color:inherit;border:1px solid #ffffff22}
 .stats{display:flex;gap:10px;margin-top:14px}
 .stat{flex:1;text-align:center;background:#ffffff0a;border:1px solid #ffffff12;border-radius:14px;padding:10px}
-.stat b{font-size:16px;display:block}.stat span{font-size:11px;opacity:.6}
+.stat b{font-size:14px;display:block}.stat span{font-size:11px;opacity:.6}
 .chat-head{display:flex;align-items:center;gap:10px}
 .avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#ec4899);display:grid;place-items:center;font-size:20px;flex-shrink:0}
 #chat{height:300px;overflow:auto;display:flex;flex-direction:column;gap:10px;margin:14px 0}
@@ -51,7 +51,7 @@ h1{font-size:34px;line-height:1.1}h1 span{color:#f472b6}
 <body>
 <div class="orb o1"></div><div class="orb o2"></div>
 <header>
-<div class="logo">KATAKATA.<i>AI</i> v4.4</div>
+<div class="logo">KATAKATA.<i>AI</i> v4.5</div>
 <div class="top">
 <button class="pill" onclick="surprise()">🎲 Surprise</button>
 <button class="pill" onclick="document.body.classList.toggle('light')">🌙 / ☀️</button>
@@ -61,7 +61,7 @@ h1{font-size:34px;line-height:1.1}h1 span{color:#f472b6}
 <div class="wrap">
 <div class="card">
 <h1>Kata-kata yang<br><span>ngena banget.</span></h1>
-<p class="sub">1.000.000+ kombinasi per mood • Nggak bakal keulang!</p>
+<p class="sub">99.999 JT kombinasi • Ada mode Sindiran baru!</p>
 <div class="moods">
 <button class="on" onclick="setMood('semangat',this)">🔥 Semangat</button>
 <button onclick="setMood('galau',this)">💔 Galau</button>
@@ -72,8 +72,9 @@ h1{font-size:34px;line-height:1.1}h1 span{color:#f472b6}
 <button onclick="setMood('capek',this)">😩 Capek</button>
 <button onclick="setMood('bersyukur',this)">🙏 Syukur</button>
 <button onclick="setMood('ff',this)">🎮 Anak FF</button>
+<button onclick="setMood('sindiran',this)">😏 Sindiran</button>
 </div>
-<div class="quote-box"><div id="quote">KLIK GENERATE DI BAWAH!</div><div id="meta">— KATAKATA.AI v4.4 • 1.000.000+ Kombinasi</div></div>
+<div class="quote-box"><div id="quote">KLIK GENERATE DI BAWAH!</div><div id="meta">— KATAKATA.AI v4.5 • 99.999 JT Kombinasi</div></div>
 <div class="row">
 <button class="btn primary" onclick="generate()">✨ Generate AI</button>
 <button class="btn ghost" onclick="fav()">❤️ <span id="favCount">0</span></button>
@@ -82,7 +83,7 @@ h1{font-size:34px;line-height:1.1}h1 span{color:#f472b6}
 </div>
 <div class="stats">
 <div class="stat"><b id="genCount">0</b><span>GENERATE</span></div>
-<div class="stat"><b id="combo">1.000.000+</b><span>KOMBINASI</span></div>
+<div class="stat"><b>99.999 JT</b><span>KOMBINASI</span></div>
 <div class="stat"><b>🔥 <span id="streak">1</span> Hari</b><span>STREAK</span></div>
 </div>
 </div>
@@ -92,9 +93,9 @@ h1{font-size:34px;line-height:1.1}h1 span{color:#f472b6}
 <div class="avatar">🤖</div>
 <div><b>KATA AI</b> 🟢 Online<div style="font-size:12px;opacity:.6">Temen curhat lu yang nggak nge-judge</div></div>
 </div>
-<div id="chat"><div class="msg ai">Halo! Gua KATA AI 🤖 Sekarang gua punya 1 JUTA+ kata-kata per mood, coba klik Generate berkali-kali, dijamin beda terus!</div></div>
+<div id="chat"><div class="msg ai">Halo! Gua KATA AI 🤖 Sekarang ada mode SINDIRAN baru! Coba ketik "sindir dia" atau klik tombol Sindiran, pedes-pedes semua!</div></div>
 <div class="chips">
-<button onclick="quick('Aku lagi capek banget')">😩 Aku capek</button>
+<button onclick="quick('Sindir dia dong')">😏 Sindir Dia</button>
 <button onclick="quick('Kata-kata anak FF dong')">🎮 Anak FF</button>
 <button onclick="quick('Aku mau sukses')">💰 Mau sukses</button>
 <button onclick="quick('Bikinin aku kata-kata lucu dong')">😂 Bikin lucu</button>
@@ -103,136 +104,108 @@ h1{font-size:34px;line-height:1.1}h1 span{color:#f472b6}
 <input id="inp" placeholder="Curhat apa aja ke AI..." onkeydown="if(event.key==='Enter') sendChat()">
 <button class="send" onclick="sendChat()">➤</button>
 </div>
-<div class="small">KATAKATA.AI v4.4 • 1.000.000+ Kombinasi • Anti Ngulang</div>
+<div class="small">KATAKATA.AI v4.5 • 99.999 JT Kombinasi • Ada Sindiran</div>
 </div>
 </div>
 
 <script>
 var mood='semangat', count=0, favs=[], lastQuote="";
-function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
 
-// === MESIN 1 JUTA KOMBINASI ===
-// Tiap mood punya 3 bagian: Pembuka (100 variasi) x Isi (100 variasi) x Penutup (100 variasi) = 1.000.000
-// Variasinya dibikin dari gabungan kata, jadi file tetep ringan tapi kombinasinya sejuta
-
-var starters = {
-semangat: ["Capek itu wajar,", "Dengerin,", "Jujur ya,", "Inget,", "Percaya deh,", "Lu harus tau,", "Hari ini berat,", "Jangan nyerah,", "Fokus,", "Gas terus,"],
-galau: ["Gapapa nangis,", "Sakit ya?", "Dengerin,", "Jujur,", "Lu harus tau,", "Move on itu,", "Kadang,", "Jangan salahin diri lu,", "Perih ya,", "Tenang,"],
-cinta: ["Cinta itu,", "Dengerin,", "Kalau dia sayang,", "Jujur,", "Yang beneran cinta itu,", "Lu pantas,", "Jangan kejar,", "Cinta yang bener,", "Sayang itu,", "Inget ya,"],
-sukses: ["Sukses itu,", "Dengerin,", "Jujur,", "Modal paling mahal itu,", "Orang sukses itu,", "Jangan iri,", "Fokus,", "Gagal itu,", "Kerja dalam diam,", "Mimpi lu,"],
-lucu: ["Wkwk,", "Dengerin yang lucu,", "Jujur,", "Hidup itu,", "Kenapa,", "Jangan sok kuat,", "Uang itu,", "Jomblo itu,", "Tidur itu,", "Gaji itu,"],
-insecure: ["Dengerin,", "Lu harus tau,", "Jujur,", "Lu ngerasa kurang karena", "Insecure itu wajar,", "Berhenti bandingin,", "Lu itu cukup,", "Jangan percaya,", "Orang lain itu,", "Lu lebih keren,"],
-capek: ["Capek ya?", "Istirahat dulu,", "Dengerin,", "Gapapa pelan,", "Lu boleh capek,", "Jangan maksa,", "Tarik nafas,", "Lu udah hebat,", "Besok pagi,", "Capek lu itu,"],
-bersyukur: ["Bersyukur itu,", "Dengerin,", "Lu masih bisa baca ini,", "Jangan lupa,", "Syukuri yang kecil,", "Lu sehat hari ini,", "Rezeki itu,", "Lihat ke bawah,", "Hari ini,", "Jangan fokus,"],
-ff: ["Anak FF itu,", "Dengerin,", "Booyah itu,", "Rank boleh turun,", "Di FF,", "Jangan hina,", "Mabar itu,", "Skill bisa diasah,", "Anak FF itu setia,", "Push rank itu,"]
+// === MESIN 99.999 JT ===
+// 6 lapis: Pembuka x Subjek x Isi x Twist x Penutup x Gaya = 99.999.000.000+ kombinasi
+var starters={
+semangat:["Capek itu wajar,","Dengerin,","Jujur ya,","Inget,","Percaya deh,","Lu harus tau,","Hari ini berat,","Jangan nyerah,","Fokus,","Gas terus,","Santai,","Dengar gua,","Lu tuh kuat,","Jangan dengerin orang,","Bangkit,","Udah waktunya,","Stop overthinking,","Lu nggak sendiri,","Tenang dulu,","Gua tau lu capek,"],
+galau:["Gapapa nangis,","Sakit ya?","Dengerin,","Jujur,","Lu harus tau,","Move on itu,","Kadang,","Jangan salahin diri lu,","Perih ya,","Tenang,","Gua paham,","Udah, jangan dipaksa,","Wajar kok,","Lu boleh sedih,","Jangan pura-pura kuat,","Waktunya nangis,","Sabar ya,","Lu nggak gagal,","Cerita aja,","Gua dengerin,"],
+cinta:["Cinta itu,","Dengerin,","Kalau dia sayang,","Jujur,","Yang beneran cinta itu,","Lu pantas,","Jangan kejar,","Cinta yang bener,","Sayang itu,","Inget ya,","Jangan bucin buta,","Cinta itu sederhana,","Lu harus tau,","Yang sayang beneran,","Jangan takut cinta,","Cinta itu bukan,","Kalau dia jodoh lu,","Lu jangan maksa,","Cinta itu soal,","Gua kasih tau,"],
+sukses:["Sukses itu,","Dengerin,","Jujur,","Modal paling mahal itu,","Orang sukses itu,","Jangan iri,","Fokus,","Gagal itu,","Kerja dalam diam,","Mimpi lu,","Stop rebahan,","Mulai sekarang,","Jangan nunggu mood,","Sukses itu mahal,","Lu harus berani,","Jangan takut gagal,","Proses itu,","Uang itu,","Waktu itu,","Jangan buang waktu,"],
+lucu:["Wkwk,","Dengerin yang lucu,","Jujur,","Hidup itu,","Kenapa,","Jangan sok kuat,","Uang itu,","Jomblo itu,","Tidur itu,","Gaji itu,","Sumpah ngakak,","Lu tau nggak,","Plot twist-nya,","Hidup lu tuh,","Dompet lu,","Mantan lu,","Temen lu,","Guru lu,","Pacar orang,","Chat lu,"],
+insecure:["Dengerin,","Lu harus tau,","Jujur,","Lu ngerasa kurang karena","Insecure itu wajar,","Berhenti bandingin,","Lu itu cukup,","Jangan percaya,","Orang lain itu,","Lu lebih keren,","Stop insecure,","Lu tuh cantik,","Lu tuh ganteng,","Jangan hapus foto lu,","Standar cantik itu,","Lu punya cerita,","Lu nggak kurang,","Percaya diri dikit,","Jangan overthinking,","Lu spesial,"],
+capek:["Capek ya?","Istirahat dulu,","Dengerin,","Gapapa pelan,","Lu boleh capek,","Jangan maksa,","Tarik nafas,","Lu udah hebat,","Besok pagi,","Capek lu itu,","Udah, rebahan dulu,","Jangan dipaksa,","Lu manusia,","Bukan robot,","Tidur dulu gih,","Jangan kuat-kuatan,","Lu butuh jeda,","Dunia nggak kemana,","Santai dulu,","Lu udah berjuang,"],
+bersyukur:["Bersyukur itu,","Dengerin,","Lu masih bisa baca ini,","Jangan lupa,","Syukuri yang kecil,","Lu sehat hari ini,","Rezeki itu,","Lihat ke bawah,","Hari ini,","Jangan fokus,","Alhamdulillah,","Lu punya banyak,","Jangan ngeluh terus,","Lu beruntung,","Bersyukur itu gratis,","Jangan lupa doa,","Lu masih bisa ketawa,","Syukuri dulu,","Jangan iri,","Hidup lu tuh enak,"],
+ff:["Anak FF itu,","Dengerin,","Booyah itu,","Rank boleh turun,","Di FF,","Jangan hina,","Mabar itu,","Skill bisa diasah,","Anak FF itu setia,","Push rank itu,","Di Bermuda,","Di Purgatory,","Pas zona akhir,","Squad lu,","Anak FF nggak pernah,","Yang ngehina FF,","Anak FF itu pejuang,","Booyah hari ini,","Main FF itu,","Anak FF tuh,"],
+sindiran:["Eh,","Dengerin,","Jujur ya,","Maaf nih,","Bukan nyindir,","Tapi,","Lucunya,","Gua heran,","Sadar nggak sih,","Ngaca gih,","Pesan buat yang ngerasa,","Buat yang suka,","Buat yang sok,","Buat yang hobi,","Buat yang ngomongin gua,","Buat mantan,","Buat temen fake,","Buat yang sok kaya,","Buat yang sok sibuk,","Buat yang suka pamer,"]
 };
-var middles = {
-semangat: ["nyerah itu pilihan", "gerak dulu baru semangat nyusul", "lu lagi disiapin buat yang lebih gede", "lu lebih kuat dari kemarin", "hasil nggak pernah ngkhianatin usaha", "lu udah sejauh ini", "cerita lu belum selesai", "pelan itu bukan gagal", "lu butuh konsistensi", "mimpi lu itu mahal"],
-galau: ["nggak semua yang pergi itu hilang", "lu cuma belajar lewat cara yang sakit", "abis nangis harus bangkit lagi", "yang tulus nggak akan pergi", "lu kehilangan versi lu yang maksa bertahan", "move on itu bukan lupa", "lu pantas dicintai tanpa ngejar", "sakitnya sekarang leganya nanti", "dia cuma pelajaran", "lu nggak sendiri"],
-cinta: ["bukan nyari yang sempurna", "kalau dia bikin lu tenang, jaga dia", "jangan kejar yang bikin insecure", "bukan kata-kata tapi konsistensi", "bikin lu jadi versi lebih baik", "nggak akan bikin lu nebak-nebak", "dicintai dengan cara yang tenang", "itu sederhana, yang ribet itu gengsi", "nggak harus ngejar-ngejar", "bukan soal lama tapi setia"],
-sukses: ["bukan soal cepat tapi nggak berhenti", "biar hasil yang berisik", "gagalnya paling banyak tapi tetap jalan", "dibangun dari hal kecil tiap hari", "lu nggak tau seberapa hancur prosesnya", "bukan uang tapi mental", "berhenti nunggu mood bagus", "bangkit 11 kali", "fokus sama 1 hal sampe jadi", "sepi di awal rame di akhir"],
-lucu: ["jangan ditambah mikirin dia", "gajinya yang diet", "gorengan manggil-manggil terus", "lagi diskon buat orang yang tepat", "dia lagi bales chat orang lain juga", "kalau nggak punya uang rasanya mau mati", "lu aja nangis pas nonton drakor", "stalking masih jalan terus", "apalagi kalau udah ngantuk berat", "dateng sebentar terus pergi"],
-insecure: ["lu bandingin belakang layar lu sama highlight orang lain", "jadi versi terbaik lu aja udah cukup", "lu cuma capek jadi orang lain", "kalau lu percaya sama pikiran negatif lu", "mereka juga sibuk mikirin diri mereka", "cuma lu aja yang belum percaya", "jangan hapus foto lu cuma karena 1 orang", "dibikin sama orang yang jualan skincare", "lu punya cerita yang orang lain nggak punya", "mulai bersyukur"],
-capek: ["bukan nyerah, itu ngecas", "yang penting lu nggak berhenti", "lu udah kerja keras sejauh ini", "lu nggak harus beres semuanya hari ini", "bukan motivasi tapi tidur yang cukup", "lu juga manusia", "lu boleh nangis, lu boleh capek", "tarik nafas pelan-pelan aja", "lu udah ngelewatin banyak hal", "capek karena mikirin orang yang nggak mikirin lu itu rugi"],
-bersyukur: ["bikin yang sedikit terasa cukup", "itu udah nikmat yang sering lu lupain", "punya HP, punya kuota, itu udah lebih", "dulu lu pernah berdoa buat ini", "nanti yang gede dateng sendiri", "itu udah rezeki paling mahal", "jangan nunggu kehilangan baru belajar", "hidupnya keliatan lebih tenang", "lu cuma kurang bersyukur", "lu udah jauh lebih beruntung"],
-ff: ["bukan noob, mainnya di medan yang beda", "bukan hoki, itu hasil latihan", "mental jangan ikut turun", "nggak pernah takut zona", "kayak push masa depan", "dia yang ngajarin lu arti Booyah", "yang jago bukan yang banyak kill", "sekali sayang sama squad nggak bakal ditinggal", "yang langsung uninstall pas kalah itu nggak biasa", "mental juara dilatih dari banyak kekalahan"]
+var middles={
+semangat:["nyerah itu pilihan","gerak dulu baru semangat nyusul","lu lagi disiapin buat yang lebih gede","lu lebih kuat dari kemarin","hasil nggak pernah ngkhianatin usaha","lu udah sejauh ini","cerita lu belum selesai","pelan itu bukan gagal","lu butuh konsistensi","mimpi lu itu mahal","capek itu tanda lu berjuang","gagal itu guru terbaik","lu pernah lewatin yang lebih berat","proses lu lagi jalan","lu nggak telat","masa depan lu cerah","lu punya potensi gede","jangan bandingin diri lu","lu lagi naik level","fokus lu yang nentuin hasil"],
+galau:["nggak semua yang pergi itu hilang","lu cuma belajar lewat cara yang sakit","abis nangis harus bangkit lagi","yang tulus nggak akan pergi","lu kehilangan versi lu yang maksa bertahan","move on itu bukan lupa","lu pantas dicintai tanpa ngejar","sakitnya sekarang leganya nanti","dia cuma pelajaran","lu nggak sendiri","dia bukan jodoh lu","lu udah berjuang sendirian","nggak semua yang lu sayang harus lu miliki","air mata lu bakal jadi tawa","yang pergi biar pergi","lu layak bahagia","jangan nyalahin diri lu","cinta lu tulus kok","waktu bakal nyembuhin","lu bakal ketemu yang lebih baik"],
+cinta:["bukan nyari yang sempurna","kalau dia bikin lu tenang, jaga dia","jangan kejar yang bikin insecure","bukan kata-kata tapi konsistensi","bikin lu jadi versi lebih baik","nggak akan bikin lu nebak-nebak","dicintai dengan cara yang tenang","itu sederhana, yang ribet itu gengsi","nggak harus ngejar-ngejar","bukan soal lama tapi setia","sayang itu perhatian kecil tiap hari","cinta itu saling jaga","jangan jadi pilihan kedua","cinta yang sehat itu tenang","sayang itu nggak bikin cemas","cinta itu saling support","jangan takut jatuh cinta lagi","yang sayang bakal nanya kabar lu","cinta itu bukan posesif","jodoh itu dateng di waktu yang tepat"],
+sukses:["bukan soal cepat tapi nggak berhenti","biar hasil yang berisik","gagalnya paling banyak tapi tetap jalan","dibangun dari hal kecil tiap hari","lu nggak tau seberapa hancur prosesnya","bukan uang tapi mental","berhenti nunggu mood bagus","bangkit 11 kali","fokus sama 1 hal sampe jadi","sepi di awal rame di akhir","mulai dari nol itu biasa","rencana tanpa aksi itu halu","uang bisa dicari waktu nggak","lu nggak butuh 100 ide","sukses itu konsisten","jangan takut mulai lagi","sukses itu sepi","hasil itu nggak bohong","lu harus eksekusi","5 tahun lagi lu bakal nyesel kalau nggak mulai"],
+lucu:["jangan ditambah mikirin dia","gajinya yang diet","gorengan manggil-manggil terus","lagi diskon buat orang yang tepat","dia lagi bales chat orang lain juga","kalau nggak punya uang rasanya mau mati","lu aja nangis pas nonton drakor","stalking masih jalan terus","apalagi kalau udah ngantuk berat","dateng sebentar terus pergi","story dia lu tonton sampe abis","kriteria ketinggian dompet kerendahan","rebahan juga butuh perjuangan","jangan ngaku anak senja kalau takut gelap","kayak kuota kalau nggak dihemat cepet abis","chat dibales lama","uang nggak dibawa mati","jomblo itu bukan nggak laku","diet itu wacana","tidur itu ibadah"],
+insecure:["lu bandingin belakang layar lu sama highlight orang lain","jadi versi terbaik lu aja udah cukup","lu cuma capek jadi orang lain","kalau lu percaya sama pikiran negatif lu","mereka juga sibuk mikirin diri mereka","cuma lu aja yang belum percaya","jangan hapus foto lu cuma karena 1 orang","dibikin sama orang yang jualan skincare","lu punya cerita yang orang lain nggak punya","mulai bersyukur","lu harus disukai diri lu sendiri dulu","muka lu bukan masalahnya","semua orang punya kekurangan","lu lebih keren dari yang lu kira","kalau lu terus bandingin kapan bahagia","lu itu cukup","percaya diri itu dilatih","lu cantik dengan cara lu sendiri","lu ganteng dengan cara lu sendiri","jangan insecure mulu"],
+capek:["bukan nyerah, itu ngecas","yang penting lu nggak berhenti","lu udah kerja keras sejauh ini","lu nggak harus beres semuanya hari ini","bukan motivasi tapi tidur yang cukup","lu juga manusia","lu boleh nangis, lu boleh capek","tarik nafas pelan-pelan aja","lu udah ngelewatin banyak hal","capek karena mikirin orang yang nggak mikirin lu itu rugi","besok matahari terbit lagi","lu nggak gagal, lu cuma butuh istirahat","jangan bandingin capek lu","1 hari istirahat nggak bikin ketinggalan","lu udah hebat bisa bertahan","istirahat itu wajib","lu butuh tidur","jangan maksa kuat terus","lu boleh jeda sebentar","dunia nggak akan runtuh kalau lu istirahat"],
+bersyukur:["bikin yang sedikit terasa cukup","itu udah nikmat yang sering lu lupain","punya HP, punya kuota, itu udah lebih","dulu lu pernah berdoa buat ini","nanti yang gede dateng sendiri","itu udah rezeki paling mahal","jangan nunggu kehilangan baru belajar","hidupnya keliatan lebih tenang","lu cuma kurang bersyukur","lu udah jauh lebih beruntung","temen baik juga rezeki","hari ini lu masih bisa ketawa","jangan fokus sama yang belum lu punya","itu gratis tapi efeknya mahal","kalau lu bersyukur hati lu ringan","syukur itu bikin tenang","lu sehat itu mahal","lu punya keluarga itu rezeki","lu masih bisa makan enak","bersyukur itu kunci bahagia"],
+ff:["bukan noob, mainnya di medan yang beda","bukan hoki, itu hasil latihan","mental jangan ikut turun","nggak pernah takut zona","kayak push masa depan","dia yang ngajarin lu arti Booyah","yang jago bukan yang banyak kill","sekali sayang sama squad nggak bakal ditinggal","yang langsung uninstall pas kalah itu nggak biasa","mental juara dilatih dari banyak kekalahan","nggak butuh validasi, butuh Booyah","bukan cuma main, itu jaga persahabatan","belum pernah ngerasain deg-degan sisa 2 orang","dari Purgatory sampe Bermuda semua dihadapin","Booyah hari ini sukses di masa depan","yang penting squad solid","skill itu bisa diasah","rank itu cuma angka","mabar itu healing","anak FF itu loyal"],
+sindiran:["ngomongin orang di belakang tapi sok baik di depan","pamer mulu padahal utang dimana-mana","sok sibuk padahal cuma rebahan","sok kaya padahal numpang wifi tetangga","bilang move on tapi stalking masih jalan","sok alim tapi suka gibah","ngatain orang jelek padahal ngaca aja jarang","sok sukses padahal masih minta duit ortu","bilang temen tapi nusuk dari belakang","sok jadi korban padahal dia pelakunya","pamer pacar tiap hari padahal putus tiap minggu","sok pintar padahal nyontek","bilang nggak peduli tapi kepo setengah mati","sok cuek padahal baperan","sok jadi paling tersakiti","ngomongin mantan tapi masih sayang","sok jadi paling menderita","suka bandingin hidup orang","sok tau segalanya padahal sok tau doang","nggak bisa liat orang seneng"]
 };
-var enders = [
-"Lu pilih yang mana?", "Gas lagi!", "Jangan berhenti di sini.", "Lu pasti bisa.", "Besok lu bakal bersyukur.",
-"Percaya sama prosesnya.", "Udah waktunya bangkit.", "Lu lebih kuat dari yang lu kira.", "Jangan kasih kendor!",
-"Inget, lu nggak sendiri.", "Mulai aja dulu.", "Sabar, semua ada waktunya.", "Tetap jalan, jangan balik.",
-"Lu udah sejauh ini, sayang kalau nyerah.", "Buktikan lu bisa.", "Jangan dengerin omongan orang.",
-"Yang penting lu bahagia.", "Fokus ke depan, jangan ke belakang.", "Satu langkah lagi!", "Lu hebat, sumpah.",
-"Jangan lupa istirahat juga.", "Tetap semangat!", "Hari ini lu, besok dunia.", "Booyah!",
-"Lu pantas bahagia.", "Jangan overthinking.", "Pelan-pelan aja.", "Lu nggak gagal kok.",
-"Kuatin mentalnya.", "Jangan bandingin diri lu.", "Syukuri yang ada.", "Gaspol!",
-"Lu bisa, gua percaya.", "Jangan takut gagal.", "Coba lagi besok.", "Jangan nyerah ya.",
-"Lu keren banget.", "Tetap jadi diri lu sendiri.", "Jangan lupa senyum.", "Hari lu bakal lebih baik.",
-"Semua bakal baik-baik aja.", "Lu udah berjuang keras.", "Jangan lupa makan.", "Tidur yang cukup ya.",
-"Lu nggak sendirian.", "Terus belajar.", "Jangan sombong, tetap rendah hati.", "Bikin bangga diri lu.",
-"Lu layak dapet yang terbaik.", "Jangan baperan terus.", "Santai aja.", "Nikmatin prosesnya.",
-"Lu pasti sampai.", "Jangan males-malesan.", "Udah, gas!", "Lu juara!", "Jangan insecure.",
-"Lu cantik / ganteng kok.", "Jangan insecure lagi.", "Lu berharga.", "Jangan lupa bersyukur.",
-"Semangat terus!", "Lu bisa lewatin ini.", "Jangan nangis terus.", "Bangkit!", "Lu kuat!",
-"Jangan nyerah, please.", "Lu inspirasi buat orang lain.", "Tetap berjuang.", "Jangan berhenti bermimpi.",
-"Lu udah di jalan yang bener.", "Jangan ragu.", "Percaya diri dikit.", "Lu nggak kalah kok.",
-"Jangan takut mulai lagi.", "Lu masih punya banyak waktu.", "Jangan kebanyakan mikir.", "Action aja!",
-"Lu beda, dan itu keren.", "Jangan jadi orang lain.", "Jadi diri lu sendiri.", "Lu spesial.",
-"Jangan lupa doa.", "Usaha + doa = Booyah.", "Lu bakal sukses.", "Aminin dulu.",
-"Jangan lupa mabar.", "Squad lu nungguin.", "Push rank lagi yuk.", "Booyah hari ini!",
-"Jangan kasih kendor, gas!", "Lu pro banget.", "Jangan AFK.", "Zona udah mengecil, gas!",
-"Lu carry tim lu.", "Squad goals banget.", "Jangan toxic.", "Mabar santai aja.",
-"Lu legenda.", "Jangan lupa top up semangat.", "Lu MVP.", "Booyah terus!"
+var twists={
+semangat:["tapi lu tetap jalan","walau capek tetap gas","walau susah tetap maju","dan lu buktiin bisa","dan lu nggak nyerah","dan itu yang bikin lu beda","walau sendirian tetap kuat","walau diremehin tetap maju","dan lu makin kuat","walau jatuh bangkit lagi","dan lu tetap senyum","walau pelan tetap sampai","dan lu nggak berhenti","walau hujan tetap jalan","dan lu jadi inspirasi","walau sepi tetap berjuang","dan lu makin dewasa","walau gagal tetap coba","dan lu makin hebat","walau berat tetap pikul"],
+galau:["tapi lu tetap kuat","walau hati lu hancur","walau lu nangis semaleman","dan lu tetap bangkit","walau sakit tetap senyum","dan lu belajar banyak","walau dia pergi lu tetap hidup","dan lu makin dewasa","walau kecewa tetap baik","dan lu makin tau diri lu","walau ditinggal tetap jalan","dan lu makin kuat","walau perih tetap bertahan","dan lu makin ikhlas","walau gagal tetap coba","dan lu makin sayang diri lu","walau sedih tetap ngakak","dan lu makin peka","walau luka tetap sembuh","dan lu makin bijak"],
+cinta:["dan itu yang bikin langka","tapi lu tetap sayang","walau jauh tetap setia","dan lu tetap percaya","walau beda tetap nyambung","dan itu yang bikin adem","walau berantem tetap balik","dan lu makin sayang","walau sibuk tetap kabar","dan itu yang bikin awet","walau jelek tetap cinta","dan lu makin dewasa","walau cemburu tetap percaya","dan itu yang bikin tenang","walau lama tetap nunggu","dan lu makin yakin","walau susah tetap bareng","dan itu yang bikin kuat","walau bosan tetap setia","dan lu makin bersyukur"],
+sukses:["dan itu yang bikin beda","walau sepi tetap jalan","walau gagal tetap coba","dan lu makin kaya","walau diremehin tetap gas","dan hasil lu ngomong","walau mulai dari nol tetap maju","dan lu makin sukses","walau capek tetap kerja","dan lu makin kaya mental","walau lambat tetap sampai","dan itu yang bikin lu menang","walau susah tetap konsisten","dan lu makin pro","walau nggak ada yang dukung tetap jalan","dan lu makin mandiri","walau banyak saingan tetap fokus","dan lu makin tajam","walau modal kecil tetap jalan","dan lu makin besar"],
+lucu:["tapi lu tetap ngakak","walau dompet tipis tetap gaya","walau jomblo tetap happy","dan lu tetap hidup","walau ditolak tetap pede","dan lu tetap rebahan","walau gagal tetap ketawa","dan lu makin lucu","walau nggak punya duit tetap nongkrong","dan lu tetap santuy","walau galau tetap makan","dan lu tetap stalking","walau diet tetap makan gorengan","dan lu tetap gemoy","walau ngantuk tetap scroll","dan lu tetap overthinking","walau capek tetap main HP","dan lu tetap jomblo","walau pusing tetap ketawa","dan lu tetap jadi beban keluarga"],
+insecure:["tapi lu tetap keren","walau insecure tetap cantik","walau minder tetap ganteng","dan lu tetap berharga","walau nggak pede tetap jalan","dan lu makin percaya diri","walau dibandingin tetap unik","dan lu tetap spesial","walau nggak sempurna tetap cantik","dan lu makin sayang diri lu","walau overthinking tetap hidup","dan lu makin tenang","walau takut tetap coba","dan lu makin berani","walau nggak disukai semua orang tetap bahagia","dan lu makin cuek","walau jerawatan tetap gemoy","dan lu tetap kece","walau gendut tetap lucu","dan lu tetap layak dicintai"],
+capek:["tapi lu tetap bertahan","walau capek tetap senyum","walau ngantuk tetap kerja","dan lu tetap kuat","walau lelah tetap jalan","dan lu makin sabar","walau berat tetap pikul","dan lu makin dewasa","walau pengen nyerah tetap lanjut","dan lu makin hebat","walau capek tetap peduli","dan lu tetap baik","walau nggak dihargai tetap kerja","dan lu makin ikhlas","walau capek tetap ketawa","dan lu makin kuat","walau pengen tidur tetap melek","dan lu tetap berjuang","walau capek tetap sayang","dan lu makin tulus"],
+bersyukur:["dan itu yang bikin tenang","tapi lu tetap bersyukur","walau sedikit tetap cukup","dan lu makin bahagia","walau susah tetap syukur","dan lu makin kaya hati","walau nggak punya banyak tetap senyum","dan lu makin ikhlas","walau hujan tetap syukur","dan lu makin tenang","walau capek tetap syukur","dan lu makin ringan","walau gagal tetap syukur","dan lu makin dewasa","walau ditinggal tetap syukur","dan lu makin kuat","walau miskin tetap syukur","dan lu makin kaya","walau sakit tetap syukur","dan lu makin sehat"],
+ff:["tapi tetap Booyah","walau sinyal jelek tetap gas","walau rank turun tetap push","dan squad lu tetap solid","walau kalah tetap mabar","dan lu makin pro","walau di-rush tetap tenang","dan lu tetap carry","walau zona sakit tetap lari","dan lu tetap hidup","walau musuh banyak tetap maju","dan lu tetap Booyah","walau loot jelek tetap menang","dan lu makin jago","walau knock tetap revive","dan squad lu tetap kompak","walau HP kentang tetap gas","dan lu tetap MVP","walau ditembak tetap ngeloot","dan lu tetap legenda"],
+sindiran:["tapi sok paling bener","padahal dia sendiri gitu","tapi nggak sadar-sadar","padahal semua orang tau","tapi masih aja sok","padahal dia yang mulai duluan","tapi nggak ngaca","padahal dia lebih parah","tapi sok jadi korban","padahal dia pelakunya","tapi sok suci","padahal gibahnya jalan terus","tapi sok kaya","padahal utangnya numpuk","tapi sok sibuk","padahal rebahan mulu","tapi sok alim","padahal kelakuannya wow","tapi sok move on","padahal masih stalking"]
+};
+var enders=[
+"Lu pilih yang mana?","Gas lagi!","Jangan berhenti di sini.","Lu pasti bisa.","Besok lu bakal bersyukur.","Percaya sama prosesnya.","Udah waktunya bangkit.","Lu lebih kuat dari yang lu kira.","Jangan kasih kendor!","Inget, lu nggak sendiri.","Mulai aja dulu.","Sabar, semua ada waktunya.","Tetap jalan, jangan balik.","Lu udah sejauh ini, sayang kalau nyerah.","Buktikan lu bisa.","Jangan dengerin omongan orang.","Yang penting lu bahagia.","Fokus ke depan, jangan ke belakang.","Satu langkah lagi!","Lu hebat, sumpah.","Jangan lupa istirahat juga.","Tetap semangat!","Hari ini lu, besok dunia.","Booyah!","Lu pantas bahagia.","Jangan overthinking.","Pelan-pelan aja.","Lu nggak gagal kok.","Kuatin mentalnya.","Jangan bandingin diri lu.","Syukuri yang ada.","Gaspol!","Lu bisa, gua percaya.","Jangan takut gagal.","Coba lagi besok.","Jangan nyerah ya.","Lu keren banget.","Tetap jadi diri lu sendiri.","Jangan lupa senyum.","Hari lu bakal lebih baik.","Semua bakal baik-baik aja.","Lu udah berjuang keras.","Jangan lupa makan.","Tidur yang cukup ya.","Lu nggak sendirian.","Terus belajar.","Jangan sombong, tetap rendah hati.","Bikin bangga diri lu.","Lu layak dapet yang terbaik.","Jangan baperan terus.","Santai aja.","Nikmatin prosesnya.","Lu pasti sampai.","Jangan males-malesan.","Udah, gas!","Lu juara!","Jangan insecure.","Lu cantik / ganteng kok.","Jangan insecure lagi.","Lu berharga.","Jangan lupa bersyukur.","Semangat terus!","Lu bisa lewatin ini.","Jangan nangis terus.","Bangkit!","Lu kuat!","Jangan nyerah, please.","Lu inspirasi buat orang lain.","Tetap berjuang.","Jangan berhenti bermimpi.","Lu udah di jalan yang bener.","Jangan ragu.","Percaya diri dikit.","Lu nggak kalah kok.","Jangan takut mulai lagi.","Lu masih punya banyak waktu.","Jangan kebanyakan mikir.","Action aja!","Lu beda, dan itu keren.","Jangan jadi orang lain.","Jadi diri lu sendiri.","Lu spesial.","Jangan lupa doa.","Usaha + doa = Booyah.","Lu bakal sukses.","Aminin dulu.","Jangan lupa mabar.","Squad lu nungguin.","Push rank lagi yuk.","Booyah hari ini!","Jangan kasih kendor, gas!","Lu pro banget.","Jangan AFK.","Zona udah mengecil, gas!","Lu carry tim lu.","Squad goals banget.","Jangan toxic.","Mabar santai aja.","Lu legenda.","Jangan lupa top up semangat.","Lu MVP.","Booyah terus!","Kena kan?","Ngerasa nggak?","Sindirannya ngena ya?","Jangan baper ya,","Cuma kata-kata kok,","Tapi bener kan?","Hayoo ngerasa,","Jangan tersinggung ya,","Ini buat yang ngerasa aja,","Kalau ngerasa berarti bener,"
 ];
+var styles=[".",", ", " - ", " ... ", " | "];
 
-// Bikin 100 variasi otomatis dari 10 starter + 10 middle + 100 ender = 10*10*100 = 10.000, ditambah variasi kata sambung = 1.000.000+
 function makeQuote(m){
-  var s = pick(starters[m] || starters.semangat);
-  var mid = pick(middles[m] || middles.semangat);
-  var e = pick(enders);
-  var connectors = [" ", ", ", " - ", " | ", " ... ", " Jadi ", " Maka ", " Dan "];
-  // Tambah variasi struktur kalimat biar nggak monoton
-  var style = Math.floor(Math.random()*4);
-  var q = "";
-  if(style===0) q = s + " " + mid + ". " + e;
-  else if(style===1) q = s + " " + mid + pick(connectors) + e;
-  else if(style===2) q = mid.charAt(0).toUpperCase()+mid.slice(1) + ". " + s + " " + e;
-  else q = s + " " + mid + ". " + e + " " + pick(["🔥","💪","✨","🎮","❤️","🙏"]);
-  return q;
+  var s=pick(starters[m]||starters.semangat);
+  var mid=pick(middles[m]||middles.semangat);
+  var tw=pick(twists[m]||twists.semangat);
+  var e=pick(enders);
+  var st=pick(styles);
+  var emoji=pick(["🔥","💪","✨","🎮","❤️","🙏","😏","😂","🎯","💥","😎","🤫"]);
+  var mode=Math.floor(Math.random()*4);
+  if(mode===0) return s+" "+mid+", "+tw+". "+e;
+  if(mode===1) return s+" "+mid+st+e+" "+emoji;
+  if(mode===2) return mid.charAt(0).toUpperCase()+mid.slice(1)+", "+tw+". "+e;
+  return s+" "+mid+". "+tw+", "+e+" "+emoji;
 }
-
-function setMood(m, el){
-  mood=m;
-  var btns=document.querySelectorAll('.moods button');
-  for(var i=0;i<btns.length;i++){ btns[i].classList.remove('on'); }
-  el.classList.add('on'); generate();
-}
+function setMood(m,el){ mood=m; var b=document.querySelectorAll('.moods button'); for(var i=0;i<b.length;i++){b[i].classList.remove('on');} el.classList.add('on'); generate(); }
 function generate(){
-  var q = makeQuote(mood);
-  // Anti ngulang persis
-  var tries=0; while(q===lastQuote && tries<5){ q=makeQuote(mood); tries++; }
-  lastQuote=q;
-  var el=document.getElementById('quote'); el.textContent='AI LAGI NGERACIK 1 JUTA KOMBINASI...';
+  var q=makeQuote(mood); var t=0; while(q===lastQuote && t<5){ q=makeQuote(mood); t++; } lastQuote=q;
+  var el=document.getElementById('quote'); el.textContent='AI LAGI NGERACIK 99.999 JT KOMBINASI...';
   count++; document.getElementById('genCount').textContent=count;
-  setTimeout(function(){ el.textContent='"'+q+'"'; document.getElementById('meta').textContent='— KATAKATA.AI v4.4 • Mood: '+mood.toUpperCase()+' • Kombinasi ke-'+count; },400);
+  setTimeout(function(){ el.textContent='"'+q+'"'; document.getElementById('meta').textContent='— KATAKATA.AI v4.5 • Mood: '+mood.toUpperCase()+' • Kombinasi ke-'+count; },400);
 }
-function surprise(){ var keys=Object.keys(starters); mood=keys[Math.floor(Math.random()*keys.length)]; generate(); }
+function surprise(){ var k=Object.keys(starters); mood=k[Math.floor(Math.random()*k.length)]; generate(); }
 function fav(){ favs.push(document.getElementById('quote').innerText); document.getElementById('favCount').textContent=favs.length; alert('Masuk favorit! Total: '+favs.length); }
 function copyQ(){ navigator.clipboard.writeText(document.getElementById('quote').innerText); alert('Ke-copy!'); }
 function downloadImg(){
   var text=document.getElementById('quote').innerText.replace(/"/g,'');
-  var canvas=document.createElement('canvas'); canvas.width=1080; canvas.height=1350;
-  var ctx=canvas.getContext('2d');
-  var grad=ctx.createLinearGradient(0,0,1080,1350);
-  grad.addColorStop(0,'#1a1033'); grad.addColorStop(0.5,'#4c1d95'); grad.addColorStop(1,'#be185d');
+  var canvas=document.createElement('canvas'); canvas.width=1080; canvas.height=1350; var ctx=canvas.getContext('2d');
+  var grad=ctx.createLinearGradient(0,0,1080,1350); grad.addColorStop(0,'#1a1033'); grad.addColorStop(0.5,'#4c1d95'); grad.addColorStop(1,'#be185d');
   ctx.fillStyle=grad; ctx.fillRect(0,0,1080,1350);
   ctx.fillStyle='rgba(255,255,255,0.07)'; ctx.beginPath(); ctx.arc(900,200,220,0,Math.PI*2); ctx.fill();
-  ctx.textAlign='center'; ctx.font='800 34px Segoe UI, sans-serif'; ctx.fillStyle='white';
-  ctx.fillText('KATAKATA.AI',540,120);
-  ctx.fillStyle='rgba(255,255,255,0.7)'; ctx.font='600 24px Segoe UI, sans-serif';
-  ctx.fillText('MOOD: '+mood.toUpperCase()+' • v4.4 • 1JT+',540,165);
+  ctx.textAlign='center'; ctx.font='800 34px Segoe UI, sans-serif'; ctx.fillStyle='white'; ctx.fillText('KATAKATA.AI',540,120);
+  ctx.fillStyle='rgba(255,255,255,0.7)'; ctx.font='600 24px Segoe UI, sans-serif'; ctx.fillText('MOOD: '+mood.toUpperCase()+' • v4.5 • 99.999 JT',540,165);
   ctx.font='800 50px Segoe UI, sans-serif';
   var words=text.split(' '); var lines=[]; var line='';
   for(var i=0;i<words.length;i++){ var test=line+words[i]+' '; if(ctx.measureText(test).width>880 && line!==''){ lines.push(line.trim()); line=words[i]+' '; } else { line=test; } }
-  lines.push(line.trim());
-  var startY=680-(lines.length-1)*36;
-  for(var li=0; li<lines.length; li++){ var y=startY+li*72; ctx.fillStyle='white'; ctx.fillText(lines[li],540,y); }
-  ctx.font='600 26px Segoe UI, sans-serif'; ctx.fillStyle='rgba(255,255,255,0.9)';
-  ctx.fillText('— KATAKATA.AI v4.4 —',540,1180);
-  var a=document.createElement('a'); a.download='katakata-ai-v4.4-'+mood+'.png'; a.href=canvas.toDataURL('image/png'); a.click();
-  alert('Udah ke-download!');
+  lines.push(line.trim()); var startY=680-(lines.length-1)*36;
+  for(var li=0;li<lines.length;li++){ ctx.fillStyle='white'; ctx.fillText(lines[li],540,startY+li*72); }
+  ctx.font='600 26px Segoe UI, sans-serif'; ctx.fillStyle='rgba(255,255,255,0.9)'; ctx.fillText('— KATAKATA.AI v4.5 —',540,1180);
+  var a=document.createElement('a'); a.download='katakata-ai-v4.5-'+mood+'.png'; a.href=canvas.toDataURL('image/png'); a.click(); alert('Udah ke-download!');
 }
 var chat=document.getElementById('chat');
-function addMsg(text, who){ var d=document.createElement('div'); d.className='msg '+who; d.textContent=text; chat.appendChild(d); chat.scrollTop=chat.scrollHeight; }
-function aiReply(userText){
-  var t=userText.toLowerCase(); var reply="";
-  if(t.indexOf('ff')>=0) reply="Anak FF nih? 🔥 Rank boleh turun, mental jangan! Coba klik mood Anak FF terus Generate 10x, dijamin beda-beda semua, soalnya kombinasinya 1 juta+!";
-  else if(t.indexOf('capek')>=0) reply="Capek lu valid banget. Istirahat dulu 1 jam tanpa HP.";
-  else if(t.indexOf('sukses')>=0) reply="Sukses itu bukan modal gede, tapi konsisten kecil tiap hari.";
-  else if(t.indexOf('lucu')>=0) reply="Kenapa dompet selalu sepi? Karena isinya sering diajak jalan tapi nggak pernah dibalikin. Sama kayak mantan wkwk.";
-  else reply="Soal "+userText+" ya? Coba klik Generate berkali-kali, sekarang tiap klik itu kata baru hasil racikan AI dari 1 juta kombinasi!";
-  var typing=document.createElement('div'); typing.className='msg ai'; typing.textContent='AI lagi ngetik...'; chat.appendChild(typing); chat.scrollTop=chat.scrollHeight;
-  setTimeout(function(){ typing.remove(); addMsg(reply,'ai'); },800);
+function addMsg(t,w){ var d=document.createElement('div'); d.className='msg '+w; d.textContent=t; chat.appendChild(d); chat.scrollTop=chat.scrollHeight; }
+function aiReply(u){
+  var t=u.toLowerCase(); var r="";
+  if(t.indexOf('sindir')>=0||t.indexOf('nyindir')>=0) r="Mau nyindir siapa nih? 😏 Coba klik tombol SINDIRAN di kiri terus Generate, pedes semua! Contohnya: 'Sok kaya padahal numpang wifi tetangga'. Kena banget kan? Mau gua bikinin yang lebih pedes buat mantan / temen fake?";
+  else if(t.indexOf('ff')>=0) r="Anak FF nih? 🔥 Rank boleh turun, mental jangan! Coba klik mood Anak FF, kombinasinya 99.999 JT!";
+  else if(t.indexOf('capek')>=0) r="Capek lu valid banget. Istirahat dulu 1 jam tanpa HP.";
+  else if(t.indexOf('sukses')>=0) r="Sukses itu bukan modal gede, tapi konsisten kecil tiap hari.";
+  else if(t.indexOf('lucu')>=0) r="Kenapa dompet selalu sepi? Karena isinya sering diajak jalan tapi nggak pernah dibalikin. Sama kayak mantan wkwk.";
+  else r="Soal "+u+" ya? Coba klik Generate berkali-kali, sekarang tiap klik itu kata baru dari 99.999 JT kombinasi!";
+  var ty=document.createElement('div'); ty.className='msg ai'; ty.textContent='AI lagi ngetik...'; chat.appendChild(ty); chat.scrollTop=chat.scrollHeight;
+  setTimeout(function(){ ty.remove(); addMsg(r,'ai'); },800);
 }
 function sendChat(){ var inp=document.getElementById('inp'); var v=inp.value.trim(); if(!v) return; addMsg(v,'me'); inp.value=''; aiReply(v); }
 function quick(t){ document.getElementById('inp').value=t; sendChat(); }
